@@ -1,0 +1,22 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+      - name: Sanity check of the model, and axioms
+        run: |
+          lake env lean Check.lean | tee check.txt
+          grep -qF '(some 6, some 21, some 107)' check.txt
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' check.txt)" = 3

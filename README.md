@@ -27,8 +27,8 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | # | Program | Model | Bits, U1 | Bits, U2 | Status |
 |---|---|---|---|---|---|
 | 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 1,770 | 1,495 | not proved, 80 % |
-| 2 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 1,819 | 1,544 | not proved, 75 % |
-| 3 | [`A2`](leaderboard/programs/A2.blc) | lambda term | 1,138 | 1,834 | paper, 90 % |
+| 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,096 | 1,792 | paper, not reviewed, 88 % |
+| 3 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 1,819 | 1,544 | not proved, 75 % |
 | 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,238 | 1,934 | paper, 85 % |
 | 5 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,098 | 1,823 | **Lean** |
 | 6 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,430 | 2,126 | Lean for the set, term tested, 95 % |

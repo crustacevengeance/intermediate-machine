@@ -54,7 +54,7 @@ if __name__ == '__main__':
     rows = [('Turing', '16 x 12', turing('programs/machine_16x12.txt')), ('Turing', '20 x 12', turing('programs/machine_20x12.txt')),
             ('Turing', '22 x 18', turing('../challenge/machine_22x18.txt')), ('Turing', '27 x 19', turing('programs/machine_27x19.txt')),
             ('Turing', '323 x 2 (*)', turing('../challenge/machine_323x2.txt'))] + \
-           [('lambda', n, lam(f'programs/{n}.blc')) for n in ('A2', 'H0', 'A')]
+           [('lambda', n, lam(f'programs/{n}.blc')) for n in ('A3', 'A2', 'H0', 'A')]
     print(f"{'program':14}{'D':>6}{'total, U1':>11}{'total, U2':>11}{'larger':>8}")
     for m, n, d in sorted(rows, key=lambda r: r[2] + max(interp[r[0]])):
         a, b = (x + math.ceil(d) for x in interp[m]); print(f"{n:14}{math.ceil(d):>6}{a:>11}{b:>11}{max(a, b):>8}")

@@ -41,10 +41,13 @@ Binary lambda calculus and the idea of its short self-interpreter are due to J. 
 
 **`A`** (1,375 bits, input `0^n 1 0^k`). The set `A` of the 22 × 18 machine, for the pair `(n, k+1)`. Its degree is proved in Lean.
 
-**`A2`** (1,031 bits). Programs are lambda terms, run by a machine that counts its steps. The input codes a word `n` (each bit `b` written `1b`, in
-reverse order), then `0`, then `m` bits. Row `n` watches all the programs of length `2^|n|`, started without argument. Each time one of them stops,
-`n` is restarted on the next numeral `0, 1, 2, ...`. The pair `(n, m)` is accepted if `n` stops, and if no watched program had stopped
-after time `m`. The proof follows Kučera (1986), like the proof for `A`.
+**`A3`** (1,010 bits). Programs are terms in `S` and `K`: `00` is `S`, `01` is `K`, `1 t u` is an application, and a word is continued by zeros for ever.
+They are run by a machine that counts the reductions of `S`. A program stops when a combinator lacks arguments. The input codes a word `n` (each bit
+`b` written `1b`, in reverse order), then `0`, then `m` bits. Row `n` watches all the programs of length `2^|n|`, started without argument. Each time one
+of them stops, `n` is restarted on the next numeral: `s_0 x = x`, `s_{j+1} x = x s_j`, and applying a numeral costs no step. The pair `(n, m)` is accepted
+if `n` stops at a moment when no watched program has stopped after time `m`. The proof follows Kučera (1986), like the proof for `A`.
+
+**`A2`** (1,031 bits, [file](programs/A2.blc)). The same set with lambda terms as programs. `A3` replaced it in the leaderboard; its totals were 1,138 and 1,834.
 
 **`H0`** (1,113 bits, same input). Programs are terms in `S`, `K` and a symbol that reads bits. A program `p` may choose a number only if the measure of the
 programs that stop after this number is smaller than `4^-|p|`. The set is K-trivial and not computable, so its degree is intermediate

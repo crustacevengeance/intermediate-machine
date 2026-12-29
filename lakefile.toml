@@ -1,0 +1,15 @@
+name = "IntermediateMachine"
+defaultTargets = ["IntermediateMachine"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "PriorityArguments"
+git = "https://github.com/aaslyan/friedberg-muchnik-lean.git"
+rev = "422284cafd12c79693f7ea372228f3c268146901"
+
+[[lean_lib]]
+name = "IntermediateMachine"

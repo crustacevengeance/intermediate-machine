@@ -1,0 +1,22 @@
+import IntermediateMachine
+import Mathlib.Data.Fintype.Prod
+/-! Run with `lake env lean Check.lean`.
+1. Sanity check of the machine model: the 2-, 3- and 4-state busy beavers, from the blank tape, take 6, 21 and 107 steps
+   (the usual count, which includes the transition into the halting state).
+2. The axioms used by the theorems. -/
+open IntermediateMachine
+def count {a b : ℕ} (M : TM a b) : ℕ → Cfg a b → ℕ → Option ℕ
+  | 0, _, _ => none
+  | f + 1, c, n => match step M c with | none => some n | some d => count M f d (n + 1)
+def bb2 : TM 2 1 := fun q x => match q, x with
+  | 0, 0 => some (1, true, 1) | 0, 1 => some (1, false, 1) | 1, 0 => some (1, false, 0) | 1, 1 => none
+def bb3 : TM 3 1 := fun q x => match q, x with
+  | 0, 0 => some (1, true, 1) | 0, 1 => none | 1, 0 => some (1, false, 1) | 1, 1 => some (0, true, 2)
+  | 2, 0 => some (1, false, 2) | 2, 1 => some (1, false, 0)
+def bb4 : TM 4 1 := fun q x => match q, x with
+  | 0, 0 => some (1, true, 1) | 0, 1 => some (1, false, 1) | 1, 0 => some (1, false, 0) | 1, 1 => some (0, false, 2)
+  | 2, 0 => none | 2, 1 => some (1, false, 3) | 3, 0 => some (1, true, 3) | 3, 1 => some (0, true, 0)
+#eval (count bb2 200 (0, [], 0, []) 1, count bb3 200 (0, [], 0, []) 1, count bb4 200 (0, [], 0, []) 1)
+#print axioms IntermediateMachine.intermediate_machine
+#print axioms IntermediateMachine.machine_of_ce
+#print axioms ExplicitSet.A_intermediate

@@ -15,6 +15,18 @@ What this repository adds is a machine that is small and written out, with a for
 **The challenge: how small can such a machine be?** H. Friedman asked this in 2003. To our knowledge, no explicit machine had been
 proposed in answer; our search was limited. We invite you to find smaller ones: see [`challenge/`](challenge/README.md).
 
+### The same table, three questions
+
+The degree does not belong to the table alone. It depends on the table, the set of inputs, and the halting condition.
+
+| Inputs | Condition | Degree | Proof |
+|---|---|---|---|
+| all finite tapes | the machine halts | strictly between `0` and `0'` | Lean, `machine22x18_intermediate` |
+| all finite tapes | the machine enters a cycle | `0'` | Lean, `machine22x18_cycles` |
+| tapes `...iiii # 0^n`: infinite and periodic on the left | the machine halts | `0'` | on paper only, see [`challenge/`](challenge/README.md) |
+
+So the complete behaviour of the machine is as hard as the halting problem. Only its halting on finite tapes is easier.
+
 ### Two theorems about machines
 
 Compare two statements about prime numbers: "there is a prime number with more than 100 digits", and "this number, written here,
@@ -36,6 +48,7 @@ the table, and the statement `Intermediate (HaltSet M)`. No outside expert has r
 | Name | Statement |
 |---|---|
 | `IntermediateMachine.machine22x18_intermediate` | the 22 × 18 machine has a halting set of intermediate degree |
+| `IntermediateMachine.machine22x18_cycles` | the set of the finite configurations from which the 22 × 18 machine enters a cycle has degree `0'` |
 | `IntermediateMachine.intermediate_machine` | some Turing machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine_of_ce` | every c.e. set, neither empty nor full, is many-one equivalent to the halting problem of some Turing machine on all its configurations |
 | `ExplicitSet.A_intermediate` | an explicit set `A`, defined in a few lines, is c.e. and of intermediate degree |
@@ -44,8 +57,7 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 
 ## What this is not
 
-- **Only halting is intermediate.** Knowing whether the 22 × 18 machine ends in a loop is as hard as the halting problem (this
-  remark is not proved in Lean).
+- **Only halting on finite tapes is intermediate**: see "The same table, three questions" above.
 - **Not a "natural" machine**: it was built for this purpose. It is not claimed to be the smallest.
 - **Not a proof about the 2-symbol version** in `challenge/`, which is still on paper only.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
@@ -105,6 +117,7 @@ its full halting set is complete.
 | `Machine/TapeTable` | the Turing machine table simulates the registers, also on badly formed tapes |
 | `Machine/Rounds`, `FiniteTapes`, `Assembly` | halting from the start of a round; finite tapes; the two reductions |
 | `M22x18/Table`, `Main` | the 22 × 18 table and its statement; the final theorem |
+| `M22x18/CyclesStatement`, `Cycles` | the cycles of the 22 × 18 machine: statement and proof |
 | `M22x18/SetA`, `QueueLanguage`, `PrimrecLanguage` | the queue language and the set `A` |
 | `M22x18/HalfTapes`, `Ruler`, `Round`, `Run`, `Stage`, `Lemma1` | the table follows the definition, from the smallest parts to the whole |
 | `M22x18/Rank`, `Dirt`, `Lemma2` | arbitrary configurations |

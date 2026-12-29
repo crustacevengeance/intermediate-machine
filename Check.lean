@@ -22,6 +22,7 @@ def bb4 : TM 4 1 := fun q x => match q, x with
 def input (n m : ℕ) : Cfg 22 17 := (21, [], 6, 9 :: (List.replicate m 6 ++ 10 :: List.replicate n 1))
 #eval count M22x18.M 1000000 (input 4 4) 0
 #print axioms IntermediateMachine.machine22x18_intermediate
+#print axioms IntermediateMachine.machine22x18_cycles
 #print axioms IntermediateMachine.intermediate_machine
 #print axioms IntermediateMachine.machine_of_ce
 #print axioms ExplicitSet.A_intermediate

@@ -75,7 +75,15 @@ to cyclic tag systems. At stage `t = 1, 2, 3, ...`:
 
 The idea is Kučera's priority-free solution of Post's problem (1986). `P` is a price that must be paid to act late.
 
-**Only halting is claimed to be intermediate.** Knowing whether this machine ends in a *loop* is as hard as the halting problem.
+**Only halting on finite tapes is intermediate.** With another halting condition, or other inputs, the same table has degree `0'`.
+
+- *Cycles* (proved in Lean, `machine22x18_cycles`). Take `n = 2^j - 1`: this program never halts, so the machine enters a cycle on
+  `(n, m)` if and only if some program `x` with `n < x < 2^n` halts after at least `m` rounds. The first `m` without a cycle therefore
+  bounds the halting times of all these programs, and such bounds decide the halting problem.
+- *A tape that is periodic on the left* (on paper only). On `...iiii # 0^n` there is no `m`: every price is small enough. The machine
+  reaches all stages, and it halts if and only if program `n` halts at some stage. For every c.e. set, one can compute from `y` a
+  program `n` that halts, on whatever input, if and only if `y` is in the set. So this halting problem is complete.
+
 Sutner (2009) makes a similar remark about priority constructions: the set is intermediate, the whole computation is not.
 
 **Try it** (a few seconds):

@@ -3,7 +3,8 @@ import Mathlib.Data.Fintype.Prod
 /-! Run with `lake env lean Check.lean`.
 1. Sanity check of the machine model: the 2-, 3- and 4-state busy beavers, from the blank tape, take 6, 21 and 107 steps
    (the usual count, which includes the transition into the halting state).
-2. The axioms used by the theorems. -/
+2. The 22 x 18 machine, run inside Lean on the input `(n, m) = (4, 4)` of `challenge/simulate.py`: it halts after 875752 steps.
+3. The axioms used by the theorems. -/
 open IntermediateMachine
 def count {a b : ℕ} (M : TM a b) : ℕ → Cfg a b → ℕ → Option ℕ
   | 0, _, _ => none
@@ -17,6 +18,10 @@ def bb4 : TM 4 1 := fun q x => match q, x with
   | 0, 0 => some (1, true, 1) | 0, 1 => some (1, false, 1) | 1, 0 => some (1, false, 0) | 1, 1 => some (0, false, 2)
   | 2, 0 => none | 2, 1 => some (1, false, 3) | 3, 0 => some (1, true, 3) | 3, 1 => some (0, true, 0)
 #eval (count bb2 200 (0, [], 0, []) 1, count bb3 200 (0, [], 0, []) 1, count bb4 200 (0, [], 0, []) 1)
+/-- state N, tape `i * i^m # 0^n`, head on the first letter -/
+def input (n m : ℕ) : Cfg 22 17 := (21, [], 6, 9 :: (List.replicate m 6 ++ 10 :: List.replicate n 1))
+#eval count M22x18.M 1000000 (input 4 4) 0
+#print axioms IntermediateMachine.machine22x18_intermediate
 #print axioms IntermediateMachine.intermediate_machine
 #print axioms IntermediateMachine.machine_of_ce
 #print axioms ExplicitSet.A_intermediate

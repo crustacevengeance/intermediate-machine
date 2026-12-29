@@ -1,44 +1,41 @@
-# A Turing machine whose halting problem has intermediate degree, in Lean 4
+# A 22-state, 18-symbol Turing machine whose halting problem has intermediate degree, in Lean 4
 
-This repository contains a Lean 4 proof (with Mathlib) of the following theorem.
+This repository contains an explicit Turing machine `M` with **22 states, 18 symbols and 152 instructions**
+([its table](challenge/machine_22x18.txt)), and a complete Lean 4 proof (with Mathlib) of the following theorem.
 
-> There is a Turing machine `M` such that the set of all finite configurations (any state, any finite tape, any head
-> position) from which `M` halts is computably enumerable, undecidable, and does not compute the halting problem.
+> The set of all finite configurations (any state, any finite tape, any head position) from which `M` halts is computably
+> enumerable, undecidable, and does not compute the halting problem.
 
 So the halting problem of `M` is strictly between "decidable" and "as hard as the halting problem".
 
-**The result is classical.** Intermediate degrees are due to Friedberg (1957) and Muchnik (1956). Shepherdson (1965)
+**The existence of such machines is classical.** Intermediate degrees are due to Friedberg (1957) and Muchnik (1956). Shepherdson (1965)
 showed that every c.e. degree is the degree of the halting problem of some Turing machine on all its configurations.
-No mathematical novelty is claimed.
+What this repository adds is a machine that is small and written out, with a formal proof.
 
-**The challenge: how small can such a machine be?** H. Friedman asked this in 2003. The theorem above gives a machine that exists but is huge. We also propose
-an explicit candidate with **22 states and 18 symbols**, and we invite you to find smaller ones: see [`challenge/`](challenge/README.md).
+**The challenge: how small can such a machine be?** H. Friedman asked this in 2003. To our knowledge, no explicit machine had been
+proposed in answer; our search was limited. We invite you to find smaller ones: see [`challenge/`](challenge/README.md).
 
-| | Machine of the theorem | 22 × 18 candidate |
-|---|---|---|
-| Transition table | not written, huge | written: [`challenge/machine_22x18.txt`](challenge/machine_22x18.txt) |
-| Proof | complete, in Lean | **on paper only, not in Lean, not reviewed by an outside expert** |
-
-### Two different machines
+### Two theorems about machines
 
 Compare two statements about prime numbers: "there is a prime number with more than 100 digits", and "this number, written here,
 is prime". The first can be proved without writing any such number. It says nothing about the second.
 
-- **The machine of the Lean theorem** is of the first kind. Lean proves that a Turing machine of intermediate degree exists. The
-  proof describes how to build one, but its table would be huge and we have not written it down.
-- **The 22 × 18 machine** is of the second kind. It is small and explicit, and you can run it. We believe that its halting problem
-  is also intermediate, but the proof is only on paper and no outside expert has checked it. **The Lean theorem does not cover it.**
+- **`machine22x18_intermediate`** is of the second kind. It is about the 22 × 18 table, which you can read and run.
+- **`intermediate_machine`** is of the first kind. It says that some Turing machine of intermediate degree exists. It was proved
+  first, by a general construction whose table would be huge and is not written down.
 
 ## What we would like to have reviewed
 
 **Does [`IntermediateMachine/Statement.lean`](IntermediateMachine/Statement.lean) say what the sentence above says?**
 Lean checks the proofs, not the definitions. That file is short, depends only on Mathlib, and contains every definition
-used by the theorems. No outside expert has read it yet.
+used by the general theorems. For the 22 × 18 machine, add [`IntermediateMachine/M22x18/Table.lean`](IntermediateMachine/M22x18/Table.lean):
+the table, and the statement `Intermediate (HaltSet M)`. No outside expert has read them yet.
 
 ## Theorems
 
 | Name | Statement |
 |---|---|
+| `IntermediateMachine.machine22x18_intermediate` | the 22 × 18 machine has a halting set of intermediate degree |
 | `IntermediateMachine.intermediate_machine` | some Turing machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine_of_ce` | every c.e. set, neither empty nor full, is many-one equivalent to the halting problem of some Turing machine on all its configurations |
 | `ExplicitSet.A_intermediate` | an explicit set `A`, defined in a few lines, is c.e. and of intermediate degree |
@@ -47,13 +44,31 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 
 ## What this is not
 
-- **Not a proof about the 22 × 18 machine**: see "Two different machines" above.
+- **Only halting is intermediate.** Knowing whether the 22 × 18 machine ends in a loop is as hard as the halting problem (this
+  remark is not proved in Lean).
+- **Not a "natural" machine**: it was built for this purpose. It is not claimed to be the smallest.
+- **Not a proof about the 2-symbol version** in `challenge/`, which is still on paper only.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
 - **Not the first formal proof of the existence of intermediate degrees.** See for instance
   [friedberg-muchnik-lean](https://github.com/aaslyan/friedberg-muchnik-lean) and
   [Tau Ceti](https://github.com/TauCetiProject/TauCeti) in Lean.
 
-## Idea of the proof
+## Idea of the proof for the 22 × 18 machine
+
+**What the machine computes.** The set `A` of the pairs `(n, m)` described in [`challenge/`](challenge/README.md): the numbers `n`
+are read as programs of a small queue language, and program `n` may act only at a price smaller than `m`. The proof has three lemmas.
+
+1. *The table follows the definition* (`Lemma1`): from every canonical start, the machine halts if and only if `(n, m)` is in `A`.
+2. *Every configuration is sorted* (`Lemma2`): from any configuration at all, the machine halts, or loops, or walks for ever in one
+   direction, or reaches a canonical start. A quantity that decreases at each step (`Rank`) forces the machine to a special
+   moment, whatever the tape. Rubbish left far away on the tape is touched sooner or later, and then the machine halts (`Dirt`).
+3. *Degrees* (`Degree`, `Universality`): `A` is c.e., undecidable, and does not compute the halting problem. The argument is the one
+   below, but the price now only looks at programs of the queue language. So one must show that short texts of this language can
+   halt exactly on any given c.e. set (`Universality`).
+
+Lemmas 1 and 2 give the two reductions between `A` and the halting set (`Frame`).
+
+## Idea of the proof for the general theorem
 
 **The set `A`.** Programs are run with a time budget. The *price* of row `n` at time `t` is the last time, up to `t`, at which
 some program `c < n` newly halted on some input `y < n^4`. The pair `(n, m)` is in `A` if at some time program `n` has halted
@@ -79,7 +94,7 @@ its full halting set is complete.
 
 | File | Content |
 |---|---|
-| `challenge/` | the 22 × 18 candidate, a 2-symbol version, a simulator, the rules (outside Lean) |
+| `challenge/` | the 22 × 18 table, a 2-symbol version, a simulator, the rules (outside Lean) |
 | `Statement` | all definitions and the two statements about machines |
 | `Main` | the final theorems |
 | `Degree/SetA`, `ExplicitSet` | the set `A`: definition, c.e., undecidable |
@@ -89,6 +104,16 @@ its full halting set is complete.
 | `Machine/Programs`, `RegisterMachine` | register programs with bounded loops; rounds started from anything |
 | `Machine/TapeTable` | the Turing machine table simulates the registers, also on badly formed tapes |
 | `Machine/Rounds`, `FiniteTapes`, `Assembly` | halting from the start of a round; finite tapes; the two reductions |
+| `M22x18/Table`, `Main` | the 22 × 18 table and its statement; the final theorem |
+| `M22x18/SetA`, `QueueLanguage`, `PrimrecLanguage` | the queue language and the set `A` |
+| `M22x18/HalfTapes`, `Ruler`, `Round`, `Run`, `Stage`, `Lemma1` | the table follows the definition, from the smallest parts to the whole |
+| `M22x18/Rank`, `Dirt`, `Lemma2` | arbitrary configurations |
+| `M22x18/Frame` | the two reductions, given the three lemmas |
+| `M22x18/Stability`, `Undecidable`, `Watchers`, `Exceptional`, `Degree` | the degree of `A`, given universality |
+| `M22x18/PhaseSystem`, `CyclicTag`, `Texts` | a text of the queue language simulates a "phase system" |
+| `M22x18/Copies`, `Instructions`, `Loop`, `Numbering`, `Universality` | phase systems simulate register programs; universality |
+
+Some names of lemmas and variables in `M22x18/` are French words.
 
 ## Build
 
@@ -96,7 +121,10 @@ its full halting set is complete.
     lake build
     lake env lean Check.lean
 
-The last command runs the 2-, 3- and 4-state busy beavers in the machine model (6, 21 and 107 steps) and prints the axioms.
+    python3 challenge/check_table.py
+
+The third command runs the 2-, 3- and 4-state busy beavers in the machine model (6, 21 and 107 steps) and the 22 × 18 machine on one
+input (875,752 steps), and prints the axioms. The last one checks that the table in Lean is the published one.
 
 ## Credits
 

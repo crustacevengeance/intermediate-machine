@@ -15,8 +15,11 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-github-cache: false
-      - name: Sanity check of the model, and axioms
+      - name: Sanity checks, and axioms
         run: |
           lake env lean Check.lean | tee check.txt
           grep -qF '(some 6, some 21, some 107)' check.txt
-          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' check.txt)" = 3
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' check.txt)" = 4
+          grep -qxF 'some 875752' check.txt
+      - name: The table in Lean is the published table
+        run: python3 challenge/check_table.py

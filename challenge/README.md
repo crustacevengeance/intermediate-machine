@@ -22,15 +22,14 @@ Rule 2 is what makes it hard. With a chosen encoding of the inputs, any universa
 A weaker target is also interesting: undecidable but not many-one complete. P. Michel asked in 1993 (section 7.4 of his paper)
 whether this happens for 2 symbols and `k` states with `4 <= k <= 23`, for inputs written as finite words.
 
-## Current candidate
+## Current machines
 
 | Machine | States × symbols | Defined entries | Status |
 |---|---|---|---|
-| [`machine_22x18.txt`](machine_22x18.txt) | 22 × 18 | 152 of 396 | proof on paper, checked in part by our own programs; **not in Lean, no outside review** |
-| [`machine_323x2.txt`](machine_323x2.txt) | 323 × 2 | 531 of 646 | the same machine, each symbol coded by 5 binary cells; same status |
+| [`machine_22x18.txt`](machine_22x18.txt) | 22 × 18 | 152 of 396 | **proved in Lean** (`machine22x18_intermediate`); the statement has had no outside review yet |
+| [`machine_323x2.txt`](machine_323x2.txt) | 323 × 2 | 531 of 646 | the same machine, each symbol coded by 5 binary cells; candidate: proof on paper only, **not in Lean, no outside review** |
 
-Until someone has reviewed the proof, please call it a candidate. It was built for this purpose; it is not a "natural" machine, and
-it is certainly not optimal.
+The 22 × 18 machine was built for this purpose; it is not a "natural" machine, and it is certainly not optimal.
 
 **What it does.** The tape codes two numbers `(n, m)`. The binary numeral of `n` is read as a program of a small language close
 to cyclic tag systems. At stage `t = 1, 2, 3, ...`:

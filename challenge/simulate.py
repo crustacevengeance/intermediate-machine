@@ -1,4 +1,4 @@
-"""Simulator for the two candidate machines. No dependency.
+"""Simulator for the two machines. No dependency.
 Usage: python3 simulate.py [n m]      (default: n = 4, m = 2, 3, 4, 5)
 Input (n, m): the word  i * i^m # 0^n , head on its first letter, state N.
 "HALT" = the machine halts; "LOOP" = a whole configuration was seen twice (compared through a 64-bit hash of the tape)."""

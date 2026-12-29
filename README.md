@@ -21,29 +21,22 @@ Programs whose halting set is strictly between decidable and complete, or that w
 A model of computation is given by three things: the programs `P`, the inputs `I` (fixed by the model, never by the author of a program),
 and the event `R` ("the program stops on this input").
 
-| # | Program | Total bits, U1 / U2 | Model: `P` | Inputs: `I` | Event: `R` | Status | Authors |
-|---|---|---|---|---|---|---|---|
-| 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | 1,770 / 1,495 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 80 %**. The paper proof has a gap on badly formed tapes; no counterexample known | Kučera, crustacevengeance, Claude Opus 5.6 |
-| 2 | [20 × 12](leaderboard/programs/machine_20x12.txt) | 1,819 / 1,544 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 75 %**. Older version of the 16 × 12 | Kučera, crustacevengeance, Claude Opus 5.6 |
-| 3 | [`A2`](leaderboard/programs/A2.blc) | 1,138 / 1,834 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, not reviewed; term tested, not proved: 85 % | Kučera, crustacevengeance, Claude Opus 5.6 |
-| 4 | [`H0`](leaderboard/programs/H0.blc) | 1,238 / 1,934 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, internal reviews only; term tested, not proved: 85 % | Downey, Hirschfeldt, Nies, Stephan, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
-| 5 | [22 × 18](challenge/machine_22x18.txt) | 2,098 / 1,823 | Turing machines | all finite configurations | undefined entry | **proved in Lean** | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
-| 6 | [`A`](leaderboard/programs/A.blc) | 1,430 / 2,126 | binary lambda terms | all finite bit strings | becomes an abstraction | set **proved in Lean**; that the term computes it is tested, not proved: 95 % | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
-| 7 | [27 × 19](leaderboard/programs/machine_27x19.txt) | 2,209 / 1,934 | Turing machines | all finite configurations | undefined entry | **paper proof** with program-checked parts: 90 % | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
-| 8 | [323 × 2](challenge/machine_323x2.txt) | ≈ 4,560 / 4,280 | Turing machines | all finite configurations | undefined entry | **paper proof**, not reviewed: 85 % | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
+**[Open the full leaderboard](https://crustacevengeance.github.io/intermediate-machine/)** (inputs, stopping conditions, authors, details). In short:
 
-*Not ranked yet:* the [20 × 18 machine on a periodic background](challenge/machine_20x18_periodic.txt), **proved in Lean**. Its interpreter is not written.
-(Authors: Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6.)
+| # | Program | Model | Bits, U1 | Bits, U2 | Status |
+|---|---|---|---|---|---|
+| 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 1,770 | 1,495 | not proved, 80 % |
+| 2 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 1,819 | 1,544 | not proved, 75 % |
+| 3 | [`A2`](leaderboard/programs/A2.blc) | lambda term | 1,138 | 1,834 | paper, 90 % |
+| 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,238 | 1,934 | paper, 85 % |
+| 5 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,098 | 1,823 | **Lean** |
+| 6 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,430 | 2,126 | Lean for the set, term tested, 95 % |
+| 7 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,209 | 1,934 | paper, 90 % |
+| 8 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 4,560 | ≈ 4,280 | paper, 85 % |
 
-**Authors** puts together, without distinction, the people whose mechanism is used, those who built the program, those who proved it, and the AI models used.
-
-**Total bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program after compression.
-A language made to measure for one program therefore pays for itself in its interpreter. We use two very different languages: `U1` is
-binary lambda calculus, `U2` a small imperative language. The order is by the larger of the two totals. **We say that a program beats another
-only if it does so in both columns.** For example, `A2` and the 22 × 18 machine cannot be compared: each one wins once.
-
-These numbers are upper bounds, and the method is a proposal: [`leaderboard/`](leaderboard/README.md) explains it, with its weak points and
-a script that recomputes the table. The percentages are the personal estimates of the authors. Improvements, even unlikely candidates, are welcome.
+**Bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program after compression. `U1` is binary
+lambda calculus, `U2` a small imperative language. The order is by the larger total. **We say that a program beats another only if it does so
+in both columns.** The totals are estimates of upper bounds, the percentages are personal estimates, and [the method](leaderboard/README.md) is a proposal.
 
 ### The same table, three questions
 
@@ -158,6 +151,7 @@ its full halting set is complete.
 | File | Content |
 |---|---|
 | `challenge/` | the 22 × 18 and 20 × 18 tables, a 2-symbol version, a simulator, the rules (outside Lean) |
+| `docs/` | the web page of the leaderboard |
 | `leaderboard/` | the ranking of all models: programs, interpreters, script (outside Lean) |
 | `Statement` | all definitions and the two statements about machines |
 | `Main` | the final theorems |

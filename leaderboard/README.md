@@ -2,7 +2,7 @@
 
     python3 leaderboard/score.py
 
-recomputes the table of the main page. This is a proposal, not a standard. Comments are welcome.
+recomputes the totals of [the leaderboard](https://crustacevengeance.github.io/intermediate-machine/). This is a proposal, not a standard. Comments are welcome.
 
 ## The score
 

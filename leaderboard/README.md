@@ -48,8 +48,8 @@ They are run by a machine that counts the reductions of `S`. A program stops whe
 of them stops, `n` is restarted on the next numeral: `s_0 x = x`, `s_{j+1} x = x s_j`, and applying a numeral costs no step. The pair `(n, m)` is accepted
 if `n` stops at a moment when no watched program has stopped after time `m`. The proof follows Kučera (1986), like the proof for `A`.
 That this set has intermediate degree is [proved in Lean](../IntermediateMachine/A3/Main.lean), without hypothesis. That this term computes the set is
-also [proved in Lean](../IntermediateMachine/A3/Term/Main.lean), for every input of the form described above. The theorem does not cover the bit
-strings without the separating `0`. In a simulation, the term stops on all of them up to length 7.
+also [proved in Lean](../IntermediateMachine/A3/Term/Main.lean), for every input of the form described above. Finally, the halting set of the term over **all** finite bit strings
+[has intermediate degree](../IntermediateMachine/A3/Term/Halting.lean): on the strings without the separating `0` the term always stops.
 
 **`A2`** (1,031 bits, [file](programs/A2.blc)). The same set with lambda terms as programs. `A3` replaced it in the leaderboard; its totals were 1,138 and 1,834.
 

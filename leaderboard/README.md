@@ -22,6 +22,7 @@ by constants of several hundred bits. So we use two:
 | | `U1`: binary lambda calculus | `U2`: small imperative language |
 |---|---|---|
 | interpreter of Turing machines | 947 bits | 672 bits |
+| interpreter of Turing machines on a periodic background | 1002 bits | 980 bits |
 | interpreter of binary lambda calculus | 220 bits | 916 bits |
 
 Binary lambda calculus and the idea of its short self-interpreter are due to J. Tromp.

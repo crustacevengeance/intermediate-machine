@@ -52,11 +52,6 @@ The question is how small such a program can be, in any model of computation. Sm
 <ol id="list"></ol>
 <noscript><p>This list needs JavaScript. A short version is on the <a href="https://github.com/crustacevengeance/intermediate-machine">repository page</a>.</p></noscript>
 
-<h2>Not ranked yet</h2>
-<p><a href="https://github.com/crustacevengeance/intermediate-machine/blob/main/challenge/machine_20x18_periodic.txt">20 × 18 Turing machine on a periodic background</a>:
-<span class="s proved">proved in Lean</span>. The interpreter for periodic backgrounds is not written, so it has no total.
-Authors: Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6.</p>
-
 <h2>How to read the totals</h2>
 <p>A model of computation has three parts: the programs, the inputs, and the event that counts as stopping. The model fixes the inputs, never the author of a program.</p>
 <p>The total is the size in bits of an interpreter of the model, written in a universal language, plus the size of the program after compression.
@@ -81,6 +76,7 @@ const E=[
 ['A3','leaderboard/programs/A3.blc',LC,1096,1792,'paper','Proved on paper, not reviewed: 88 %','The main argument is checked in Lean for an abstract machine. That it applies to this S/K machine is on paper only. That the term computes the set is tested, not proved.',F],
 ['H0','leaderboard/programs/H0.blc',LC,1238,1934,'paper','Proved on paper: 85 %','Internal reviews only. That the term computes the set is tested, not proved.','Downey, Hirschfeldt, Nies, Stephan, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6'],
 ['22 × 18','challenge/machine_22x18.txt',TM,2098,1823,'proved','Proved in Lean','',F],
+['20 × 18','challenge/machine_20x18_periodic.txt',['Turing machine on a periodic background','the background “… _ i _ i” on the left and blank on the right, changed on finitely many cells; any state, any head position','the machine reaches an undefined entry'],2123,2101,'proved','Proved in Lean','Two states fewer than the 22 × 18, but the interpreter must also handle the background, which costs more than it saves.',F],
 ['A','leaderboard/programs/A.blc',LC,1430,2126,'paper','Set proved in Lean, term tested: 95 %','That the term computes the set is not proved.',F],
 ['27 × 19','leaderboard/programs/machine_27x19.txt',TM,2209,1934,'paper','Proved on paper: 90 %','Some parts are checked by program.',F],
 ['323 × 2','challenge/machine_323x2.txt',TM,4560,4280,'paper','Proved on paper: 85 %','Not reviewed. The totals are approximate.',F]];

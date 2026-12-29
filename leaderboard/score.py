@@ -20,7 +20,7 @@ def read_table(name):
     else: sym = [str(i) for i in range(len(rows[0]) - 1)]
     return sym, [r[0] for r in rows], {(r[0], s): (e[0], e[1], e[2:]) for r in rows for s, e in zip(sym, r[1:]) if e not in ('.', 'H')}
 
-def turing(name):
+def turing(name, background=()):
     """For each cell: defined? same symbol? same state? direction; then the new symbol and state when they change. Each yes/no field is
     coded with or without its context (4 bits of options). The names of states and symbols, and left/right, are free: we subtract
     the logarithm of the number of renamings."""
@@ -32,6 +32,7 @@ def turing(name):
     if len(S) > 2: t += kt([(0, e[0]) for q, s, e in I if e[0] != s], len(S))
     if len(Q) > 2: t += kt([(0, e[2]) for q, s, e in I if e[2] != q], len(Q))
     t += sum(2 * int(log2(n + 1)) + 1 for n in (len(S), len(Q))) + 4
+    t += sum(2 * int(log2(n + 1)) + 1 + n * log2(len(S)) for n in background)   # the two words of the background
     return t - (math.lgamma(len(Q) + 1) + math.lgamma(len(S))) / math.log(2) - 1
 
 def lam(name):
@@ -50,9 +51,11 @@ def lam(name):
 if __name__ == '__main__':
     from imperative import SIZES
     bits = lambda f: len(open(os.path.join(HERE, 'interpreters', f)).read().strip())
-    interp = {'Turing': (bits('turing_in_lambda.blc'), SIZES['turing']), 'lambda': (bits('lambda_in_lambda.blc'), SIZES['lambda'])}
+    interp = {'Turing': (bits('turing_in_lambda.blc'), SIZES['turing']),
+              'periodic': (bits('periodic_turing_in_lambda.blc'), SIZES['periodic']), 'lambda': (bits('lambda_in_lambda.blc'), SIZES['lambda'])}
     rows = [('Turing', '16 x 12', turing('programs/machine_16x12.txt')), ('Turing', '20 x 12', turing('programs/machine_20x12.txt')),
             ('Turing', '22 x 18', turing('../challenge/machine_22x18.txt')), ('Turing', '27 x 19', turing('programs/machine_27x19.txt')),
+            ('periodic', '20 x 18', turing('../challenge/machine_20x18_periodic.txt', (2, 1))),
             ('Turing', '323 x 2 (*)', turing('../challenge/machine_323x2.txt'))] + \
            [('lambda', n, lam(f'programs/{n}.blc')) for n in ('A3', 'A2', 'H0', 'A')]
     print(f"{'program':14}{'D':>6}{'total, U1':>11}{'total, U2':>11}{'larger':>8}")

@@ -31,9 +31,10 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | 3 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 1,819 | 1,544 | not proved, 75 % |
 | 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,238 | 1,934 | paper, 85 % |
 | 5 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,098 | 1,823 | **Lean** |
-| 6 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,430 | 2,126 | Lean for the set, term tested, 95 % |
-| 7 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,209 | 1,934 | paper, 90 % |
-| 8 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 4,560 | ≈ 4,280 | paper, 85 % |
+| 6 | [20 × 18](challenge/machine_20x18_periodic.txt), periodic background | Turing machine | 2,123 | 2,101 | **Lean** |
+| 7 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,430 | 2,126 | Lean for the set, term tested, 95 % |
+| 8 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,209 | 1,934 | paper, 90 % |
+| 9 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 4,560 | ≈ 4,280 | paper, 85 % |
 
 **Bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program after compression. `U1` is binary
 lambda calculus, `U2` a small imperative language. The order is by the larger total. **We say that a program beats another only if it does so

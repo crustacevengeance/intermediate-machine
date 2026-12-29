@@ -85,6 +85,26 @@ proc main {
   while k { i:=q*c*c+T[p]; T[p]:=Y[i]; k:=D[i]; p:=p+k; q:=Q[i]; } }
 """
 
+# Turing machines on a periodic background: after the table, the number of cells of the background word, then pairs (left, right).
+# One pair of background cells is added at each step.
+PERIODIC="""
+proc num { n:=0; k:=1+1+1+1+1; while k { b:=read; n:=n+n+(b=1); k:=k-1; } }
+proc main {
+  call num; c:=n; call num; q:=n;
+  while q { q:=q-1; s:=c;
+    while s { s:=s-1;
+      if read {
+        i:=q*c*c+s;
+        n:=s; if read { call num; } Y[i]:=n;
+        D[i]:=1-(read*(1+1));
+        n:=q; if read { call num; } Q[i]:=n; } } }
+  call num; h:=n; while s-h { call num; X[s]:=n; s:=s+1; }
+  call num; q:=n;
+  while b-1-1 { call num; T[0-1-p]:=n; call num; T[p]:=n; p:=p+1; }
+  s:=p-1; p:=0; k:=1;
+  while k { T[0-1-s]:=X[j]; T[s]:=X[j+1]; X[j+h]:=X[j]; X[j+h+1]:=X[j+1]; s:=s+1; j:=j+1+1; i:=q*c*c+T[p]; T[p]:=Y[i]; k:=D[i]; p:=p+k; q:=Q[i]; } }
+"""
+
 # Binary lambda calculus: an abstract machine with environments. Halts when the term becomes an abstraction.
 LAM="""
 proc skip { if C[j] { while C[j] { j:=j+1; } j:=j+1; } else { j:=j+1+1; if C[j-1] { call skip; } call skip; } }
@@ -104,5 +124,5 @@ proc main {
 
 # Two list constructors in binary lambda calculus, written before the program: 28 bits
 HEADER = '0000110' + '000010' + '00' + '01' + '01' + '10' + '110' + '1110'
-SIZES = {'turing': size(parse(TM))[0], 'lambda': size(parse(LAM))[0] + len(HEADER)}
+SIZES = {'turing': size(parse(TM))[0], 'periodic': size(parse(PERIODIC))[0], 'lambda': size(parse(LAM))[0] + len(HEADER)}
 if __name__ == '__main__': print(SIZES)

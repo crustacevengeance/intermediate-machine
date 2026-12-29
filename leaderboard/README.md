@@ -10,11 +10,12 @@ A **model of computation** is a set of programs `P`, a set of inputs `I`, and an
 The set studied is `H(p) = { x in I : R(p, x) }`. The model fixes `I`. Everything chosen by the author belongs to `p`: for instance, the periodic
 background of a tape is part of the program.
 
-> total(p) = |C| + D(p)
+> total(p) = |C| + |p|
 
 - `C` is an **interpreter** of the model, written in a universal language `U`. Every model pays for its interpreter, `U` included.
-- `D(p)` is the size of `p` after **compression** by a code fixed in advance for the model (adaptive arithmetic coding, KT rule; see `score.py`).
-  The names of states and symbols are free.
+- `|p|` is the length of `p` **as the interpreter reads it**: for a Turing machine, the table with 5-bit names; for a lambda term, the term itself.
+  `score.py` also prints `D(p)`, the size after compression by a code fixed in advance (adaptive arithmetic coding, KT rule). `D(p)` is **not**
+  counted: no interpreter reads that code. An earlier version of this table counted it, so its totals did not correspond to existing programs.
 
 `U` must be optimal in the sense of Kolmogorov, and read its data as raw bits. Many languages satisfy this, and their scores differ
 by constants of several hundred bits. So we use two:
@@ -29,11 +30,11 @@ Binary lambda calculus and the idea of its short self-interpreter are due to J. 
 
 ## Weak points
 
-1. **The totals are estimates.** The interpreters read a simpler format, slightly longer than `D(p)`. The decoder is not written. It would be
-   the same for all models, except for the contexts.
-2. The interpreters are tested, not proved, and surely not the shortest. They read names of 5 bits, so the line 323 × 2 is approximate.
+1. **The encoding of a table is not compressed.** A shorter total is possible with a decoder for a compressed code, but the decoders tried so far
+   are longer than what they save.
+2. The interpreters are tested, not proved, and surely not the shortest. They read names of 5 bits, so the line 323 × 2 is approximate: it counts 9-bit names.
 3. `U2` was invented for this table. A language that already exists would be more neutral.
-4. `D(p)` is not the Kolmogorov complexity of `p`, which cannot be computed.
+4. These totals are not the Kolmogorov complexity of the set, which cannot be computed.
 5. The models are not equally hard. For Turing machines, the author must control all badly formed tapes. For lambda terms, almost every bit
    string is a well-formed input. The lambda terms do not receive arbitrary lambda terms: with these inputs no degree would be intermediate
    (see [`challenge/`](../challenge/README.md)).
@@ -53,15 +54,15 @@ That this set has intermediate degree is [proved in Lean](../IntermediateMachine
 also [proved in Lean](../IntermediateMachine/A3/Term/Main.lean), for every input of the form described above. Finally, the halting set of the term over **all** finite bit strings
 [has intermediate degree](../IntermediateMachine/A3/Term/Halting.lean): on the strings without the separating `0` the term always stops.
 
-**`A2`** (1,031 bits, [file](programs/A2.blc)). The same set with lambda terms as programs. `A3` replaced it in the leaderboard; its totals were 1,138 and 1,834.
+**`A2`** (1,031 bits, [file](programs/A2.blc)). The same set with lambda terms as programs. `A3` replaced it in the leaderboard; its totals would be 1,251 and 1,947.
 
 **`H0`** (1,113 bits, same input). Programs are terms in `S`, `K` and a symbol that reads bits. A program `p` may choose a number only if the measure of the
 programs that stop after this number is smaller than `4^-|p|`. The set is K-trivial and not computable, so its degree is intermediate
 (Downey, Hirschfeldt, Nies, Stephan 2003). An earlier version tested the cost too early, and its set was complete.
 
-**16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. The proof
-that badly formed tapes add nothing has a gap: we cannot yet exclude that the program text absorbs foreign cells for ever. About 150 million
-random badly formed tapes were run on the 16 × 12 machine without finding a counterexample.
+**16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. For the
+16 × 12 machine the halting set on all finite configurations is [proved in Lean](../IntermediateMachine/M16x12/Main.lean) to have intermediate
+degree. The 20 × 12 machine is not proved.
 
 **27 × 19**. The first version of the 22 × 18 machine, before some states and symbols were merged.
 

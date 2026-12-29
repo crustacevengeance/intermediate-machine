@@ -54,11 +54,11 @@ The question is how small such a program can be, in any model of computation. Sm
 
 <h2>How to read the totals</h2>
 <p>A model of computation has three parts: the programs, the inputs, and the event that counts as stopping. The model fixes the inputs, never the author of a program.</p>
-<p>The total is the size in bits of an interpreter of the model, written in a universal language, plus the size of the program after compression.
+<p>The total is the size in bits of an interpreter of the model, written in a universal language, plus the size of the program as this interpreter reads it.
 A language made to measure for one program therefore pays for itself in its interpreter.</p>
 <p>We use two universal languages: U1 is binary lambda calculus, U2 is a small imperative language. The default order uses the larger of the two totals.
 We say that a program beats another only if both of its totals are smaller.</p>
-<p>The totals are estimates of upper bounds, and the method is a proposal. The percentages are the personal estimates of the authors.</p>
+<p>The totals are upper bounds (the line 323 × 2 is approximate), and the method is a proposal. An earlier version counted a compressed size that no interpreter reads, and was too low. The percentages are the personal estimates of the authors.</p>
 <p>“Authors” puts together, without distinction, the people whose mechanism is used, those who built the program, those who proved it, and the AI models used.</p>
 
 <h2>Add a program</h2>
@@ -71,15 +71,15 @@ const TM=['Turing machine','all finite configurations: any state, any finite tap
 const LC=['binary lambda term','all finite bit strings','the term becomes an abstraction'];
 const F='Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6',O='Kučera, crustacevengeance, Claude Opus 5.6';
 const E=[
-['16 × 12','leaderboard/programs/machine_16x12.txt',TM,1770,1495,'open','Not proved, probable: 80 %','The paper proof has a gap on badly formed tapes. No counterexample is known.',O],
-['20 × 12','leaderboard/programs/machine_20x12.txt',TM,1819,1544,'open','Not proved, probable: 75 %','Older version of the 16 × 12.',O],
-['A3','leaderboard/programs/A3.blc',LC,1096,1792,'proved','Proved in Lean','',F],
-['H0','leaderboard/programs/H0.blc',LC,1238,1934,'paper','Proved on paper: 85 %','Internal reviews only. That the term computes the set is tested, not proved.','Downey, Hirschfeldt, Nies, Stephan, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6'],
-['22 × 18','challenge/machine_22x18.txt',TM,2098,1823,'proved','Proved in Lean','',F],
-['20 × 18','challenge/machine_20x18_periodic.txt',['Turing machine on a periodic background','the background “… _ i _ i” on the left and blank on the right, changed on finitely many cells; any state, any head position','the machine reaches an undefined entry'],2123,2101,'proved','Proved in Lean','Two states fewer than the 22 × 18, but the interpreter must also handle the background, which costs more than it saves.',F],
-['A','leaderboard/programs/A.blc',LC,1430,2126,'paper','Set and term proved in Lean, on well-formed inputs: 95 %','The proof for the term is in IntermediateMachine/M22x18/Term. It covers the inputs 0^n 1 0^k. The other bit strings are not covered.',F],
-['27 × 19','leaderboard/programs/machine_27x19.txt',TM,2209,1934,'paper','Proved on paper: 90 %','Some parts are checked by program.',F],
-['323 × 2','challenge/machine_323x2.txt',TM,4560,4280,'paper','Proved on paper: 85 %','Not reviewed. The totals are approximate.',F]];
+['16 × 12','leaderboard/programs/machine_16x12.txt',TM,2013,1738,'proved','Proved in Lean','',O],
+['20 × 12','leaderboard/programs/machine_20x12.txt',TM,2064,1789,'open','Not proved, probable: 75 %','Older version of the 16 × 12.',O],
+['A3','leaderboard/programs/A3.blc',LC,1230,1926,'proved','Proved in Lean','',F],
+['H0','leaderboard/programs/H0.blc',LC,1333,2029,'paper','Proved on paper: 85 %','Internal reviews only. That the term computes the set is tested, not proved.','Downey, Hirschfeldt, Nies, Stephan, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6'],
+['22 × 18','challenge/machine_22x18.txt',TM,2384,2109,'proved','Proved in Lean','',F],
+['20 × 18','challenge/machine_20x18_periodic.txt',['Turing machine on a periodic background','the background “… _ i _ i” on the left and blank on the right, changed on finitely many cells; any state, any head position','the machine reaches an undefined entry'],2423,2385,'proved','Proved in Lean','Two states fewer than the 22 × 18, but the interpreter must also handle the background, which costs more than it saves.',F],
+['A','leaderboard/programs/A.blc',LC,1595,2291,'paper','Set and term proved in Lean, on well-formed inputs: 95 %','The proof for the term is in IntermediateMachine/M22x18/Term. It covers the inputs 0^n 1 0^k. The other bit strings are not covered.',F],
+['27 × 19','leaderboard/programs/machine_27x19.txt',TM,2548,2273,'paper','Proved on paper: 90 %','Some parts are checked by program.',F],
+['323 × 2','challenge/machine_323x2.txt',TM,8580,8300,'paper','Proved on paper: 85 %','Not reviewed. The totals are approximate.',F]];
 let key='max',show='all';
 const val=e=>key=='u1'?e[3]:key=='u2'?e[4]:Math.max(e[3],e[4]);
 const num=n=>n.toLocaleString('en-US');

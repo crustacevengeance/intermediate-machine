@@ -1,0 +1,99 @@
+import IntermediateMachine.M16x12.Check8a
+import IntermediateMachine.M16x12.Check8b
+import IntermediateMachine.M16x12.Check8c
+import IntermediateMachine.M16x12.Check8d
+import IntermediateMachine.M16x12.Check8e
+/-! Kernel check of closed sets, split into several modules to bound the memory use. -/
+
+namespace M16x12.F
+theorem ca_chk : ∀ q, (bp caI).chk oka q = true
+  | ⟨0, _⟩ => ca_q0
+  | ⟨1, _⟩ => ca_q1
+  | ⟨2, _⟩ => ca_q2
+  | ⟨3, _⟩ => ca_q3
+  | ⟨4, _⟩ => ca_q4
+  | ⟨5, _⟩ => ca_q5
+  | ⟨6, _⟩ => ca_q6
+  | ⟨7, _⟩ => ca_q7
+  | ⟨8, _⟩ => ca_q8
+  | ⟨9, _⟩ => ca_q9
+  | ⟨10, _⟩ => ca_q10
+  | ⟨11, _⟩ => ca_q11
+  | ⟨12, _⟩ => ca_q12
+  | ⟨13, _⟩ => ca_q13
+  | ⟨14, _⟩ => ca_q14
+  | ⟨15, _⟩ => ca_q15
+  | ⟨n + 16, h⟩ => absurd h (by omega)
+theorem na_chk : ∀ q, (bp naI).chk oka q = true
+  | ⟨0, _⟩ => na_q0
+  | ⟨1, _⟩ => na_q1
+  | ⟨2, _⟩ => na_q2
+  | ⟨3, _⟩ => na_q3
+  | ⟨4, _⟩ => na_q4
+  | ⟨5, _⟩ => na_q5
+  | ⟨6, _⟩ => na_q6
+  | ⟨7, _⟩ => na_q7
+  | ⟨8, _⟩ => na_q8
+  | ⟨9, _⟩ => na_q9
+  | ⟨10, _⟩ => na_q10
+  | ⟨11, _⟩ => na_q11
+  | ⟨12, _⟩ => na_q12
+  | ⟨13, _⟩ => na_q13
+  | ⟨14, _⟩ => na_q14
+  | ⟨15, _⟩ => na_q15
+  | ⟨n + 16, h⟩ => absurd h (by omega)
+theorem cb_chk : ∀ q, (bp cbI).chk okb q = true
+  | ⟨0, _⟩ => cb_q0
+  | ⟨1, _⟩ => cb_q1
+  | ⟨2, _⟩ => cb_q2
+  | ⟨3, _⟩ => cb_q3
+  | ⟨4, _⟩ => cb_q4
+  | ⟨5, _⟩ => cb_q5
+  | ⟨6, _⟩ => cb_q6
+  | ⟨7, _⟩ => cb_q7
+  | ⟨8, _⟩ => cb_q8
+  | ⟨9, _⟩ => cb_q9
+  | ⟨10, _⟩ => cb_q10
+  | ⟨11, _⟩ => cb_q11
+  | ⟨12, _⟩ => cb_q12
+  | ⟨13, _⟩ => cb_q13
+  | ⟨14, _⟩ => cb_q14
+  | ⟨15, _⟩ => cb_q15
+  | ⟨n + 16, h⟩ => absurd h (by omega)
+theorem nb_chk : ∀ q, (bp nbI).chk okb q = true
+  | ⟨0, _⟩ => nb_q0
+  | ⟨1, _⟩ => nb_q1
+  | ⟨2, _⟩ => nb_q2
+  | ⟨3, _⟩ => nb_q3
+  | ⟨4, _⟩ => nb_q4
+  | ⟨5, _⟩ => nb_q5
+  | ⟨6, _⟩ => nb_q6
+  | ⟨7, _⟩ => nb_q7
+  | ⟨8, _⟩ => nb_q8
+  | ⟨9, _⟩ => nb_q9
+  | ⟨10, _⟩ => nb_q10
+  | ⟨11, _⟩ => nb_q11
+  | ⟨12, _⟩ => nb_q12
+  | ⟨13, _⟩ => nb_q13
+  | ⟨14, _⟩ => nb_q14
+  | ⟨15, _⟩ => nb_q15
+  | ⟨n + 16, h⟩ => absurd h (by omega)
+theorem nc_chk : ∀ q, (bp ncI).chk okc q = true
+  | ⟨0, _⟩ => nc_q0
+  | ⟨1, _⟩ => nc_q1
+  | ⟨2, _⟩ => nc_q2
+  | ⟨3, _⟩ => nc_q3
+  | ⟨4, _⟩ => nc_q4
+  | ⟨5, _⟩ => nc_q5
+  | ⟨6, _⟩ => nc_q6
+  | ⟨7, _⟩ => nc_q7
+  | ⟨8, _⟩ => nc_q8
+  | ⟨9, _⟩ => nc_q9
+  | ⟨10, _⟩ => nc_q10
+  | ⟨11, _⟩ => nc_q11
+  | ⟨12, _⟩ => nc_q12
+  | ⟨13, _⟩ => nc_q13
+  | ⟨14, _⟩ => nc_q14
+  | ⟨15, _⟩ => nc_q15
+  | ⟨n + 16, h⟩ => absurd h (by omega)
+end M16x12.F

@@ -48,17 +48,38 @@ def lam(name):
     assert i == len(b)
     return kt(shape, 3) + kt([(j, j == n) for n in var for j in range(1, n + 1)], 2)
 
+def table_data(name, width=5):
+    """Length in bits of the table as the interpreters read it: two counts, then for each cell `0` if it is undefined, else `1`, the symbol
+    (`0` if unchanged, else `1` and its name), the direction, and the state in the same way. Names have `width` bits."""
+    S, Q, T = read_table(name)
+    n = 2 * width
+    for q in Q:
+        for s in S:
+            e = T.get((q, s))
+            n += 1 if e is None else 3 + (1 if e[0] == s else 1 + width) + (width if e[2] != q else 0)
+    return n
+
+def lam_data(name):
+    return len(open(os.path.join(HERE, name)).read().strip())
+
 if __name__ == '__main__':
     from imperative import SIZES
     bits = lambda f: len(open(os.path.join(HERE, 'interpreters', f)).read().strip())
     interp = {'Turing': (bits('turing_in_lambda.blc'), SIZES['turing']),
               'periodic': (bits('periodic_turing_in_lambda.blc'), SIZES['periodic']), 'lambda': (bits('lambda_in_lambda.blc'), SIZES['lambda'])}
-    rows = [('Turing', '16 x 12', turing('programs/machine_16x12.txt')), ('Turing', '20 x 12', turing('programs/machine_20x12.txt')),
-            ('Turing', '22 x 18', turing('../challenge/machine_22x18.txt')), ('Turing', '27 x 19', turing('programs/machine_27x19.txt')),
-            ('periodic', '20 x 18', turing('../challenge/machine_20x18_periodic.txt', (2, 1))),
-            ('Turing', '323 x 2 (*)', turing('../challenge/machine_323x2.txt'))] + \
-           [('lambda', n, lam(f'programs/{n}.blc')) for n in ('A3', 'A2', 'H0', 'A')]
+    # (model, name, D, data read with U1, data read with U2)
+    def tm(n, f, w=5): d = table_data(f, w); return ('Turing', n, turing(f), d, d)
+    f = '../challenge/machine_20x18_periodic.txt'
+    d = table_data(f)
+    # the background (4 cells) is written as a flagged list for U1 (41 bits), as a count and 4 cells for U2 (25 bits)
+    rows = [tm('16 x 12', 'programs/machine_16x12.txt'), tm('20 x 12', 'programs/machine_20x12.txt'),
+            tm('22 x 18', '../challenge/machine_22x18.txt'), tm('27 x 19', 'programs/machine_27x19.txt'),
+            ('periodic', '20 x 18', turing(f, (2, 1)), d + 41, d + 25),
+            tm('323 x 2 (*)', '../challenge/machine_323x2.txt', 9)] + \
+           [('lambda', n, lam(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc')) for n in ('A3', 'A2', 'H0', 'A')]
     print(f"{'program':14}{'D':>6}{'total, U1':>11}{'total, U2':>11}{'larger':>8}")
-    for m, n, d in sorted(rows, key=lambda r: r[2] + max(interp[r[0]])):
-        a, b = (x + math.ceil(d) for x in interp[m]); print(f"{n:14}{math.ceil(d):>6}{a:>11}{b:>11}{max(a, b):>8}")
-    print('(*) approximate: the interpreters read 5-bit names, too short for 323 states')
+    total = lambda r: (interp[r[0]][0] + r[3], interp[r[0]][1] + r[4])
+    for r in sorted(rows, key=lambda r: max(total(r))):
+        a, b = total(r); print(f"{r[1]:14}{math.ceil(r[2]):>6}{a:>11}{b:>11}{max(a, b):>8}")
+    print('D is the size after ideal compression. No interpreter reads that code, so it is not counted in the totals.')
+    print('(*) approximate: the published interpreters read 5-bit names, too short for 323 states; 9-bit names are counted')

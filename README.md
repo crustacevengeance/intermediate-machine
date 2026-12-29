@@ -32,7 +32,7 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,238 | 1,934 | paper, 85 % |
 | 5 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,098 | 1,823 | **Lean** |
 | 6 | [20 × 18](challenge/machine_20x18_periodic.txt), periodic background | Turing machine | 2,123 | 2,101 | **Lean** |
-| 7 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,430 | 2,126 | Lean for the set, term tested, 95 % |
+| 7 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,430 | 2,126 | Lean for the set and the term, on well-formed inputs, 95 % |
 | 8 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,209 | 1,934 | paper, 90 % |
 | 9 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 4,560 | ≈ 4,280 | paper, 85 % |
 
@@ -95,6 +95,7 @@ For the set `A₃`, add [`IntermediateMachine/A3/Rows.lean`](IntermediateMachine
 | `IntermediateMachine.intermediate_machine` | some Turing machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine_of_ce` | every c.e. set, neither empty nor full, is many-one equivalent to the halting problem of some Turing machine on all its configurations |
 | `ExplicitSet.A_intermediate` | an explicit set `A`, defined in a few lines, is c.e. and of intermediate degree |
+| `M22x18.Term.term_computes_A` | the 1,375-bit lambda term `A` computes the set `A` of the 22 × 18 machine on every input `0^n 1 0^k` |
 | `A3.A₃_intermediate` | the set `A₃`, defined with programs in `S` and `K`, has intermediate degree |
 | `A3.Term.term_computes_A₃` | the 1,010-bit lambda term `A3` computes `A₃` on every well-formed input |
 | `A3.Term.term_halting_intermediate` | the halting set of the 1,010-bit term, on all finite bit strings, has intermediate degree |

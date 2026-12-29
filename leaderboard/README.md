@@ -40,7 +40,9 @@ Binary lambda calculus and the idea of its short self-interpreter are due to J. 
 
 ## The programs
 
-**`A`** (1,375 bits, input `0^n 1 0^k`). The set `A` of the 22 × 18 machine, for the pair `(n, k+1)`. Its degree is proved in Lean.
+**`A`** (1,375 bits, input `0^n 1 0^k`). The set `A` of the 22 × 18 machine, for the pair `(n, k+1)`. Its degree is proved in Lean. That the
+term computes the set is also [proved in Lean](../IntermediateMachine/M22x18/Term/Main.lean), on every input of the form `0^n 1 0^k`.
+The theorem does not cover the other bit strings.
 
 **`A3`** (1,010 bits). Programs are terms in `S` and `K`: `00` is `S`, `01` is `K`, `1 t u` is an application, and a word is continued by zeros for ever.
 They are run by a machine that counts the reductions of `S`. A program stops when a combinator lacks arguments. The input codes a word `n` (each bit

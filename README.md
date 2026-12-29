@@ -19,6 +19,16 @@ an explicit candidate with **22 states and 18 symbols**, and we invite you to fi
 | Transition table | not written, huge | written: [`challenge/machine_22x18.txt`](challenge/machine_22x18.txt) |
 | Proof | complete, in Lean | **on paper only, not in Lean, not reviewed by an outside expert** |
 
+### Two different machines
+
+Compare two statements about prime numbers: "there is a prime number with more than 100 digits", and "this number, written here,
+is prime". The first can be proved without writing any such number. It says nothing about the second.
+
+- **The machine of the Lean theorem** is of the first kind. Lean proves that a Turing machine of intermediate degree exists. The
+  proof describes how to build one, but its table would be huge and we have not written it down.
+- **The 22 × 18 machine** is of the second kind. It is small and explicit, and you can run it. We believe that its halting problem
+  is also intermediate, but the proof is only on paper and no outside expert has checked it. **The Lean theorem does not cover it.**
+
 ## What we would like to have reviewed
 
 **Does [`IntermediateMachine/Statement.lean`](IntermediateMachine/Statement.lean) say what the sentence above says?**
@@ -37,8 +47,7 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 
 ## What this is not
 
-- **Not a proof about the 22 × 18 machine.** The Lean theorem says that some machine `M` exists. The construction is effective,
-  but its table would be huge. The 22 × 18 candidate is a different machine.
+- **Not a proof about the 22 × 18 machine**: see "Two different machines" above.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
 - **Not the first formal proof of the existence of intermediate degrees.** See for instance
   [friedberg-muchnik-lean](https://github.com/aaslyan/friedberg-muchnik-lean) and

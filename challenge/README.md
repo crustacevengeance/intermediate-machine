@@ -9,6 +9,8 @@ and 10 states has this property. In 1999, on the same list, J. Shipman had guess
 quadruples". Friedman counts quadruples and fixed starts; the definition below uses the busy beaver format and all configurations.
 We found no earlier written-out machine, but our search was limited: please tell us if you know one.
 
+**To take part:** [submit a program](https://github.com/crustacevengeance/intermediate-machine/issues/new?template=submission.yml), with a heuristic argument, a paper proof or a Lean proof.
+
 ## Definition: the halting set
 
 A model of computation fixes a set `C` of *configurations*, coded by natural numbers in a standard way, and says when a machine halts.

@@ -21,7 +21,8 @@ Programs whose halting set is strictly between decidable and complete, or that w
 A model of computation is given by three things: the programs `P`, the inputs `I` (fixed by the model, never by the author of a program),
 and the event `R` ("the program stops on this input").
 
-**[Open the full leaderboard](https://crustacevengeance.github.io/intermediate-machine/)** (inputs, stopping conditions, authors, details). In short:
+**[Open the full leaderboard](https://crustacevengeance.github.io/intermediate-machine/)** (inputs, stopping conditions, authors, details)
+or **[submit a program](https://github.com/crustacevengeance/intermediate-machine/issues/new?template=submission.yml)**, with a heuristic argument, a paper proof or a Lean proof. In short:
 
 | # | Program | Model | Bits, U1 | Bits, U2 | Status |
 |---|---|---|---|---|---|

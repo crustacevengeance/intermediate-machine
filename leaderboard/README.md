@@ -58,5 +58,7 @@ random badly formed tapes were run on the 16 × 12 machine without finding a cou
 
 ## Adding a program
 
+Use [the submission form](https://github.com/crustacevengeance/intermediate-machine/issues/new?template=submission.yml).
+
 Give the model (`P`, `I`, `R`), the program in full, the authors (mechanism, program, proof, AI models: all in one cell), and an honest status: proved in Lean, proved on paper, not proved but probable, or
 candidate with a percentage, even a small one. For a new model, also give an interpreter, or ask for help to write one.

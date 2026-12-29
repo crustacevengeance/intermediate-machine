@@ -1,0 +1,107 @@
+name: Submit a program
+description: A small program whose halting set is, or may be, of intermediate degree
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking part. A submission is **a program with an argument** (a heuristic or a paper proof) or **a program with a Lean proof**.
+        Unlikely candidates are welcome: please give an honest estimate. This issue is public.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you submit?
+      options:
+        - Program + heuristic argument (candidate)
+        - Program + paper proof
+        - Program + Lean proof
+        - Improvement of a program already in the leaderboard
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model of computation
+      options:
+        - Turing machine, all finite configurations
+        - Turing machine, periodic background
+        - Binary lambda calculus, all finite bit strings
+        - Another model (describe it below)
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Programs, inputs, event
+      description: |
+        Only for another model. What are the programs? What are the inputs? They must be fixed by the model, not chosen for your program.
+        Which event counts as stopping? If you have an interpreter in one of our two universal languages, give it too. It is not required.
+    validations:
+      required: false
+  - type: textarea
+    id: program
+    attributes:
+      label: The program, in full
+      description: |
+        For a Turing machine: one line per state, entries such as `1RB` (symbol written, move, new state), and `.` for halt.
+        For a lambda term: the binary code (`00` abstraction, `01` application, `1^i 0` variable). A link to a file is fine if it is long.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Size
+      description: For instance 16 states, 12 symbols, 133 instructions; or 1031 bits. We compute the total of the leaderboard ourselves.
+    validations:
+      required: true
+  - type: textarea
+    id: argument
+    attributes:
+      label: Argument or proof
+      description: |
+        Three points are needed. (1) The halting set is undecidable. (2) It does not compute the halting problem.
+        (3) Badly formed inputs add nothing. If one of them is only a guess, say which one. You can give a link to a paper.
+    validations:
+      required: true
+  - type: textarea
+    id: lean
+    attributes:
+      label: Lean proof
+      description: |
+        Only if you have one. Link to a public repository, commit, Lean and Mathlib versions, name of the final theorem, and the output of `#print axioms`.
+        Say in which file the machine and the statement are defined.
+    validations:
+      required: false
+  - type: input
+    id: probability
+    attributes:
+      label: Your estimate that the statement is true
+      description: In percent. A small number is fine.
+      placeholder: "60 %"
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: What was run, on how many inputs, and what was seen. Known counterexamples to earlier versions are useful too.
+    validations:
+      required: false
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      description: All in one list, names or pseudonyms - whose mechanism is used, who built the program, who proved it, and the AI models used. It will be shown in the leaderboard.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before sending
+      options:
+        - label: The inputs are fixed by the model, and all of them are allowed, badly formed ones included.
+          required: true
+        - label: I agree that the program and the names above are published in this repository under its license (Apache 2.0).
+          required: true

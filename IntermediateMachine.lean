@@ -1,3 +1,4 @@
 import IntermediateMachine.Main
 import IntermediateMachine.M22x18.Main
 import IntermediateMachine.M22x18.Cycles
+import IntermediateMachine.M20x18.Main

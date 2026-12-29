@@ -4,7 +4,8 @@ import Mathlib.Data.Fintype.Prod
 1. Sanity check of the machine model: the 2-, 3- and 4-state busy beavers, from the blank tape, take 6, 21 and 107 steps
    (the usual count, which includes the transition into the halting state).
 2. The 22 x 18 machine, run inside Lean on the input `(n, m) = (4, 4)` of `challenge/simulate.py`: it halts after 875752 steps.
-3. The axioms used by the theorems. -/
+3. The 20 x 18 machine with a periodic background, on the same input: 875297 steps.
+4. The axioms used by the theorems. -/
 open IntermediateMachine
 def count {a b : ℕ} (M : TM a b) : ℕ → Cfg a b → ℕ → Option ℕ
   | 0, _, _ => none
@@ -21,7 +22,14 @@ def bb4 : TM 4 1 := fun q x => match q, x with
 /-- state N, tape `i * i^m # 0^n`, head on the first letter -/
 def input (n m : ℕ) : Cfg 22 17 := (21, [], 6, 9 :: (List.replicate m 6 ++ 10 :: List.replicate n 1))
 #eval count M22x18.M 1000000 (input 4 4) 0
+def countP {a b : ℕ} (u v : List (Fin (b + 1))) (M : TM a b) : ℕ → Cfg a b → ℕ → Option ℕ
+  | 0, _, _ => none
+  | f + 1, c, n => match stepP u v M c with | none => some n | some d => countP u v M f d (n + 1)
+/-- state O, tape `... _ i _ i * i^m E 0^n`, head on the first `0` -/
+def inputP (n m : ℕ) : Cfg 20 17 := (9, 11 :: (List.replicate m 6 ++ [9, 6]), 1, List.replicate (n - 1) 1)
+#eval countP [0, 6] [] M20x18.F 1000000 (inputP 4 4) 0
 #print axioms IntermediateMachine.machine22x18_intermediate
+#print axioms IntermediateMachine.machine20x18_periodic_intermediate
 #print axioms IntermediateMachine.machine22x18_cycles
 #print axioms IntermediateMachine.intermediate_machine
 #print axioms IntermediateMachine.machine_of_ce

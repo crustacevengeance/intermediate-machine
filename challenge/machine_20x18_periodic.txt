@@ -1,0 +1,24 @@
+# 20 states x 18 symbols, 150 entries, for tapes with a PERIODIC BACKGROUND: ... _ i _ i _ i on the left, blanks (_) on the right.
+# Inputs: this background changed on finitely many cells, any state, any head position.
+# Entry = symbol written, move, new state; . = halt. It is machine_22x18.txt without the states 7 and 8, with (A, _) = *RN.
+   _    0    1    a    b    p    i    f    g    *    #    E    h    c    x    y    j    s
+R  .    aRD  bRS  .    .    pRR  .    .    gRR  *RR  #RR  ERR  hLZ  cLZ  .    .    jLZ  sLZ
+S  xRX  aRC  bRB  .    .    .    .    .    .    .    .    .    hRC  cRC  xRS  yRS  jRS  sRS
+C  _LH  0RC  1RC  .    .    .    .    .    .    .    .    .    hRC  cRC  xLG  yRS  jRS  sRS
+B  _LH  0RB  1RB  .    .    .    .    .    .    .    .    .    hRB  cRB  xLG  yRM  jRM  sRM
+M  yRX  0LM  1LM  pRP  .    pLM  .    .    .    .    #RP  ELZ  .    .    xRM  yRM  jRM  .
+X  _LG  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .
+G  .    0LG  1LG  aRR  bRR  pLG  .    .    .    .    #LZ  .    hLG  cLG  xLG  yLG  jLG  sLG
+D  _LH  0RD  1RD  .    .    .    .    .    .    .    .    .    hRD  cRD  cLG  cLG  cLZ  cLG
+Z  _RO  0LZ  1LZ  0LZ  1LZ  pLZ  iRO  gRR  gLZ  *LZ  #LZ  ELZ  hLZ  cLZ  .    .    .    .
+O  jRY  aRO  .    .    .    .    .    fRO  fRO  *RO  #RQ  #LA  jRO  .    .    .    .    .
+Q  _LI  0RQ  1RQ  .    .    pRQ  .    .    .    .    .    .    hRJ  _RT  _RT  _RT  _RT  hRT
+J  _LI  .    .    .    .    .    .    .    .    .    .    .    hRJ  _RT  _RT  _RT  _RT  .
+T  _LI  .    .    .    .    .    .    .    .    .    .    .    .    _RT  _RT  _RT  _RT  .
+H  .    0LH  1LH  0LH  1LH  pLH  .    .    .    .    #LV  .    hLH  hLH  .    .    .    .
+V  .    .    .    .    .    .    iRO  fRO  gLV  *RV  #LV  .    .    .    .    .    .    .
+I  _LI  1LM  0LI  1LM  .    1LM  .    .    .    .    ERO  .    hLI  .    .    .    jLI  .
+Y  _LI  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .
+P  jRX  0RP  1RP  .    .    pRP  .    .    .    .    .    .    hRP  .    .    .    sLI  sLI
+A  *RN  .    .    .    .    .    fRO  fLA  .    *LA  .    .    .    .    .    .    .    .
+N  .    .    .    .    .    .    iRN  iRN  .    *RN  #RQ  .    .    .    .    .    .    .

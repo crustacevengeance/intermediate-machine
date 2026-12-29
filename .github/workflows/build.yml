@@ -19,7 +19,8 @@ jobs:
         run: |
           lake env lean Check.lean | tee check.txt
           grep -qF '(some 6, some 21, some 107)' check.txt
-          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' check.txt)" = 5
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' check.txt)" = 6
           grep -qxF 'some 875752' check.txt
-      - name: The table in Lean is the published table
+          grep -qxF 'some 875297' check.txt
+      - name: The tables in Lean are the published tables
         run: python3 challenge/check_table.py

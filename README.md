@@ -36,18 +36,33 @@ is prime". The first can be proved without writing any such number. It says noth
 - **`intermediate_machine`** is of the first kind. It says that some Turing machine of intermediate degree exists. It was proved
   first, by a general construction whose table would be huge and is not written down.
 
+### A smaller machine on a periodic background
+
+"Weakly universal" machines are allowed a tape that is not blank far away, but filled with a fixed periodic pattern. The same relaxation makes
+sense here. [This machine](challenge/machine_20x18_periodic.txt) has **20 states, 18 symbols and 150 instructions**. Its tape is
+`... _ i _ i _ i` on the left and blank on the right, and the inputs are *all* the changes of this background on finitely many cells.
+
+> The set of all these configurations from which the 20 × 18 machine halts is c.e., undecidable, and does not compute the halting problem
+> (Lean, `machine20x18_periodic_intermediate`).
+
+It is the 22 × 18 machine without two states: they only served to extend a ruler on the left, and the background now does this work.
+A periodic background can also raise the degree: see the third line of the table above.
+
 ## What we would like to have reviewed
 
 **Does [`IntermediateMachine/Statement.lean`](IntermediateMachine/Statement.lean) say what the sentence above says?**
 Lean checks the proofs, not the definitions. That file is short, depends only on Mathlib, and contains every definition
 used by the general theorems. For the 22 × 18 machine, add [`IntermediateMachine/M22x18/Table.lean`](IntermediateMachine/M22x18/Table.lean):
-the table, and the statement `Intermediate (HaltSet M)`. No outside expert has read them yet.
+the table, and the statement `Intermediate (HaltSet M)`.
+For the 20 × 18 machine, add [`IntermediateMachine/M20x18/Table.lean`](IntermediateMachine/M20x18/Table.lean): periodic backgrounds, the table,
+and the statement `Intermediate (HaltSetP [0, 6] [] F)`. No outside expert has read them yet.
 
 ## Theorems
 
 | Name | Statement |
 |---|---|
 | `IntermediateMachine.machine22x18_intermediate` | the 22 × 18 machine has a halting set of intermediate degree |
+| `IntermediateMachine.machine20x18_periodic_intermediate` | the 20 × 18 machine, on its periodic background, has a halting set of intermediate degree |
 | `IntermediateMachine.machine22x18_cycles` | the set of the finite configurations from which the 22 × 18 machine enters a cycle has degree `0'` |
 | `IntermediateMachine.intermediate_machine` | some Turing machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine_of_ce` | every c.e. set, neither empty nor full, is many-one equivalent to the halting problem of some Turing machine on all its configurations |
@@ -57,8 +72,8 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 
 ## What this is not
 
-- **Only halting on finite tapes is intermediate**: see "The same table, three questions" above.
-- **Not a "natural" machine**: it was built for this purpose. It is not claimed to be the smallest.
+- **For the 22 × 18 table, only halting on finite tapes is intermediate**: see "The same table, three questions" above.
+- **Not "natural" machines**: they were built for this purpose. They are not claimed to be the smallest.
 - **Not a proof about the 2-symbol version** in `challenge/`, which is still on paper only.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
 - **Not the first formal proof of the existence of intermediate degrees.** See for instance
@@ -79,6 +94,11 @@ are read as programs of a small queue language, and program `n` may act only at 
    halt exactly on any given c.e. set (`Universality`).
 
 Lemmas 1 and 2 give the two reductions between `A` and the halting set (`Frame`).
+
+**The 20 × 18 machine.** Away from the moments when the ruler is extended ("cuts"), it does exactly the same steps as the 22 × 18 machine, and
+after a cut at the edge of the background the two tapes agree again. On a badly formed tape, a cut may happen inside the written part.
+Each such cut uses up a cell for ever, so there are finitely many of them. After that the ruler is clean, and the arguments of
+`Lemma1` and `Lemma2` apply.
 
 ## Idea of the proof for the general theorem
 
@@ -106,7 +126,7 @@ its full halting set is complete.
 
 | File | Content |
 |---|---|
-| `challenge/` | the 22 × 18 table, a 2-symbol version, a simulator, the rules (outside Lean) |
+| `challenge/` | the 22 × 18 and 20 × 18 tables, a 2-symbol version, a simulator, the rules (outside Lean) |
 | `Statement` | all definitions and the two statements about machines |
 | `Main` | the final theorems |
 | `Degree/SetA`, `ExplicitSet` | the set `A`: definition, c.e., undecidable |
@@ -118,6 +138,8 @@ its full halting set is complete.
 | `Machine/Rounds`, `FiniteTapes`, `Assembly` | halting from the start of a round; finite tapes; the two reductions |
 | `M22x18/Table`, `Main` | the 22 × 18 table and its statement; the final theorem |
 | `M22x18/CyclesStatement`, `Cycles` | the cycles of the 22 × 18 machine: statement and proof |
+| `M20x18/Table`, `Main` | periodic backgrounds, the 20 × 18 table and its statement; the final theorem |
+| `M20x18/Correspondence`, `Contact`, `Sorting`, `Reductions` | the proof for the 20 × 18 machine |
 | `M22x18/SetA`, `QueueLanguage`, `PrimrecLanguage` | the queue language and the set `A` |
 | `M22x18/HalfTapes`, `Ruler`, `Round`, `Run`, `Stage`, `Lemma1` | the table follows the definition, from the smallest parts to the whole |
 | `M22x18/Rank`, `Dirt`, `Lemma2` | arbitrary configurations |
@@ -126,7 +148,7 @@ its full halting set is complete.
 | `M22x18/PhaseSystem`, `CyclicTag`, `Texts` | a text of the queue language simulates a "phase system" |
 | `M22x18/Copies`, `Instructions`, `Loop`, `Numbering`, `Universality` | phase systems simulate register programs; universality |
 
-Some names of lemmas and variables in `M22x18/` are French words.
+Some names of lemmas and variables in `M22x18/` and `M20x18/` are French words.
 
 ## Build
 
@@ -137,7 +159,8 @@ Some names of lemmas and variables in `M22x18/` are French words.
     python3 challenge/check_table.py
 
 The third command runs the 2-, 3- and 4-state busy beavers in the machine model (6, 21 and 107 steps) and the 22 × 18 machine on one
-input (875,752 steps), and prints the axioms. The last one checks that the table in Lean is the published one.
+input (875,752 steps), then the 20 × 18 machine (875,297 steps), and prints the axioms. The last one checks that the tables in Lean are
+the published ones.
 
 ## Credits
 

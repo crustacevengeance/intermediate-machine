@@ -42,11 +42,24 @@ a normal form. By the genericity lemma, if `P N` has a normal form for one unsol
 `H` is empty, or it computes the halting problem: take `N` in `H`, and replace it by a term that first runs a program `x`, and then
 becomes `N` if `x` halts.
 
+### Category 3: Turing machines on a periodic background
+
+As for "weakly universal" machines, the tape far away may be filled with a periodic pattern instead of blanks. The author gives the machine
+together with two fixed finite words `u` and `v`. Then
+
+> `C` = all the configurations whose tape is `... u u u | v v v ...` changed on finitely many cells, with any state and any head position.
+
+The inputs are again *all* these configurations, so the author does not choose an encoding. Blanks on both sides give category 1 back, so a record
+in this category can only be smaller. The lengths of `u` and `v` must be given with the size, because the background can hide information.
+
+A small weakly universal machine does not solve the problem by itself. Its background may contain a program of intermediate degree, but one
+must then control every finite change of the tape, and most of these machines never halt.
+
 ## Rules
 
 1. The machine is written out. For Turing machines: `n` states, `k` symbols, one two-way tape, moves L/R.
 2. To prove: `H(M)` is not computable, and `H(M)` does not compute the halting problem.
-3. The two categories have separate records.
+3. The three categories have separate records.
 4. Smaller means, for Turing machines, fewer states or fewer symbols. The records form a frontier in `(n, k)`, as for busy beavers.
    For the other models, see "how to compare sizes" below.
 
@@ -61,6 +74,7 @@ whether this happens for 2 symbols and `k` states with `4 <= k <= 23`, for input
 | Machine | States × symbols | Defined entries | Status |
 |---|---|---|---|
 | [`machine_22x18.txt`](machine_22x18.txt) | 22 × 18 | 152 of 396 | **proved in Lean** (`machine22x18_intermediate`); the statement has had no outside review yet |
+| [`machine_20x18_periodic.txt`](machine_20x18_periodic.txt), **category 3** | 20 × 18, background `_ i` on the left, blank on the right | 150 of 360 | **proved in Lean** (`machine20x18_periodic_intermediate`); the statement has had no outside review yet |
 | [`machine_323x2.txt`](machine_323x2.txt) | 323 × 2 | 531 of 646 | the same machine, each symbol coded by 5 binary cells; candidate: proof on paper only, **not in Lean, no outside review** |
 
 The 22 × 18 machine was built for this purpose; it is not a "natural" machine, and it is certainly not optimal.
@@ -75,7 +89,8 @@ to cyclic tag systems. At stage `t = 1, 2, 3, ...`:
 
 The idea is Kučera's priority-free solution of Post's problem (1986). `P` is a price that must be paid to act late.
 
-**Only halting on finite tapes is intermediate.** With another halting condition, or other inputs, the same table has degree `0'`.
+**For the 22 × 18 table, only halting on finite tapes is intermediate.** With another halting condition, or other inputs, the same table can have
+degree `0'`.
 
 - *Cycles* (proved in Lean, `machine22x18_cycles`). Take `n = 2^j - 1`: this program never halts, so the machine enters a cycle on
   `(n, m)` if and only if some program `x` with `n < x < 2^n` halts after at least `m` rounds. The first `m` without a cycle therefore

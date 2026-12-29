@@ -80,7 +80,9 @@ Lean checks the proofs, not the definitions. That file is short, depends only on
 used by the general theorems. For the 22 × 18 machine, add [`IntermediateMachine/M22x18/Table.lean`](IntermediateMachine/M22x18/Table.lean):
 the table, and the statement `Intermediate (HaltSet M)`.
 For the 20 × 18 machine, add [`IntermediateMachine/M20x18/Table.lean`](IntermediateMachine/M20x18/Table.lean): periodic backgrounds, the table,
-and the statement `Intermediate (HaltSetP [0, 6] [] F)`. No outside expert has read them yet.
+and the statement `Intermediate (HaltSetP [0, 6] [] F)`.
+For the set `A₃`, add [`IntermediateMachine/A3/Rows.lean`](IntermediateMachine/A3/Rows.lean) and the first 55 lines of
+[`IntermediateMachine/A3/Machine.lean`](IntermediateMachine/A3/Machine.lean). No outside expert has read them yet.
 
 ## Theorems
 
@@ -92,6 +94,7 @@ and the statement `Intermediate (HaltSetP [0, 6] [] F)`. No outside expert has r
 | `IntermediateMachine.intermediate_machine` | some Turing machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine_of_ce` | every c.e. set, neither empty nor full, is many-one equivalent to the halting problem of some Turing machine on all its configurations |
 | `ExplicitSet.A_intermediate` | an explicit set `A`, defined in a few lines, is c.e. and of intermediate degree |
+| `A3.A₃_intermediate` | the set `A₃`, defined with programs in `S` and `K`, has intermediate degree |
 
 They contain no `sorry` and use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 

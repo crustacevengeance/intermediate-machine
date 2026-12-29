@@ -1,0 +1,60 @@
+# Leaderboard: how the sizes are measured
+
+    python3 leaderboard/score.py
+
+recomputes the table of the main page. This is a proposal, not a standard. Comments are welcome.
+
+## The score
+
+A **model of computation** is a set of programs `P`, a set of inputs `I`, and an event `R(p, x)` that can be recognised when it happens.
+The set studied is `H(p) = { x in I : R(p, x) }`. The model fixes `I`. Everything chosen by the author belongs to `p`: for instance, the periodic
+background of a tape is part of the program.
+
+> total(p) = |C| + D(p)
+
+- `C` is an **interpreter** of the model, written in a universal language `U`. Every model pays for its interpreter, `U` included.
+- `D(p)` is the size of `p` after **compression** by a code fixed in advance for the model (adaptive arithmetic coding, KT rule; see `score.py`).
+  The names of states and symbols are free.
+
+`U` must be optimal in the sense of Kolmogorov, and read its data as raw bits. Many languages satisfy this, and their scores differ
+by constants of several hundred bits. So we use two:
+
+| | `U1`: binary lambda calculus | `U2`: small imperative language |
+|---|---|---|
+| interpreter of Turing machines | 947 bits | 672 bits |
+| interpreter of binary lambda calculus | 220 bits | 916 bits |
+
+## Weak points
+
+1. **The totals are estimates.** The interpreters read a simpler format, slightly longer than `D(p)`. The decoder is not written. It would be
+   the same for all models, except for the contexts.
+2. The interpreters are tested, not proved, and surely not the shortest. They read names of 5 bits, so the line 323 × 2 is approximate.
+3. `U2` was invented for this table. A language that already exists would be more neutral.
+4. `D(p)` is not the Kolmogorov complexity of `p`, which cannot be computed.
+5. The models are not equally hard. For Turing machines, the author must control all badly formed tapes. For lambda terms, almost every bit
+   string is a well-formed input. The lambda terms do not receive arbitrary lambda terms: with these inputs no degree would be intermediate
+   (see [`challenge/`](../challenge/README.md)).
+
+## The programs
+
+**`A`** (1,375 bits, input `0^n 1 0^k`). The set `A` of the 22 × 18 machine, for the pair `(n, k+1)`. Its degree is proved in Lean.
+
+**`A2`** (1,031 bits). Programs are lambda terms, run by a machine that counts its steps. The input codes a word `n` (each bit `b` written `1b`, in
+reverse order), then `0`, then `m` bits. Row `n` watches all the programs of length `2^|n|`, started without argument. Each time one of them stops,
+`n` is restarted on the next numeral `0, 1, 2, ...`. The pair `(n, m)` is accepted if `n` stops, and if no watched program had stopped
+after time `m`. The proof follows Kučera (1986), like the proof for `A`.
+
+**`H0`** (1,113 bits, same input). Programs are terms in `S`, `K` and a symbol that reads bits. A program `p` may choose a number only if the measure of the
+programs that stop after this number is smaller than `4^-|p|`. The set is K-trivial and not computable, so its degree is intermediate
+(cost functions: Nies and others). An earlier version tested the cost too early, and its set was complete.
+
+**16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. The proof
+that badly formed tapes add nothing has a gap: we cannot yet exclude that the program text absorbs foreign cells for ever. About 150 million
+random badly formed tapes were run on the 16 × 12 machine without finding a counterexample.
+
+**27 × 19**. The first version of the 22 × 18 machine, before some states and symbols were merged.
+
+## Adding a program
+
+Give the model (`P`, `I`, `R`), the program in full, and an honest status: proved in Lean, proved on paper, not proved but probable, or
+candidate with a percentage, even a small one. For a new model, also give an interpreter, or ask for help to write one.

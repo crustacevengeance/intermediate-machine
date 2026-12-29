@@ -113,7 +113,8 @@ same, with 4,755,575 steps.
 **Use your favourite model of computation**: tag systems, Fractran, register machines, lambda calculus, cellular automata... Make the
 smallest program you can, with the halting set defined above.
 
-**We are still looking for a good way to compare sizes between models.** The numbers below are rough notes, not a ranking.
+**We are still looking for a good way to compare sizes between models.** A first proposal, with a ranking, is in
+[`leaderboard/`](../leaderboard/README.md). The numbers below are older rough notes.
 
 - *Idea.* Fix one universal model `U`. For each model `M`, write in `U` a compiler `C_M` that reads a compressed binary string `P`,
   turns it into a program of `M`, and runs it. The size of a program is `|C_M| + |P|`. Inside one model only `|P|` matters. A

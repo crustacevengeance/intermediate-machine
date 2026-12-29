@@ -1,0 +1,22 @@
+# CANDIDATE: 20 states x 12 symbols, 134 instructions. Entry = symbol written, move, new state; . = halt; blank = _
+     _      0      1      a      b      c      f      g      i      *      #      E
+R    .      aRD    bRR1   .      .      cLZ    fLZ    gRR    iLZ    *RR    #RR    ERR
+R1   .      aRC0   bRC1   .      .      cLZ    fLZ    gLZ    iLZ    .      .      .
+C0   _LH    0RC0   1RC0   aLL2   bRW0   cRC0   fRC0   gRW0   iRW0   .      .      .
+W0   aLL1   .      .      aRW0   bRW0   .      .      .      iRW0   .      .      .
+C1   _LH    0RC1   1RC1   aLL2   bRW1   cRC1   fRC1   gRW1   iRW1   .      .      .
+W1   bLL1   .      .      aRW1   bRW1   .      .      .      iRW1   .      .      .
+D    _LH    0RD    1RD    cLL2   cLL2   cRD    fRD    cLL2   cLZ    .      .      .
+L1   .      .      .      aLL1   bLL1   cLL2   .      .      iLL2   .      .      .
+L2   .      0LL2   1LL2   aRR    bRR    cLL2   fLL2   gLL2   iLL2   .      .      .
+Z    .      0LZ    1LZ    0LZ    1LZ    cLZ    fLZ    gLZ    .      *LZ    #LF    ELF
+F    _RO    .      .      .      .      .      gRR    gLF    iRO    *LF    .      .
+O    _LI    0RO    1RO    _RO    _RO    _RO    fRO    fRO    _RO    *RO    #RO    #LA
+H    .      0LH    1LH    0LH    1LH    fLH    fLH    .      .      *LH    #LV    .
+V    .      .      .      .      .      .      fRO    gLV    iRO    *RV    #LV    .
+I    _LI    1LK2   0LI    .      .      1LK2   fLI    .      iLI    1LK2   ERU    .
+U    iLI    cRU    .      .      .      .      iRU    .      .      .      .      .
+K2   .      0LK2   1LK2   .      .      *RP    .      .      .      *LK2   #RP    ELF
+P    iLZ    0RP    1RP    .      .      .      fRP    gLI    gLI    *RP    .      .
+A    *LN    .      .      .      .      .      fLA    .      fRO    *LA    .      .
+N    iRN    .      .      .      .      .      iRN    .      .      *RN    #RO    .

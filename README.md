@@ -15,6 +15,33 @@ What this repository adds is a machine that is small and written out, with a for
 **The challenge: how small can such a machine be?** H. Friedman asked this in 2003. To our knowledge, no explicit machine had been
 proposed in answer; our search was limited. We invite you to find smaller ones: see [`challenge/`](challenge/README.md).
 
+### Leaderboard, all models together
+
+Programs whose halting set is strictly between decidable and complete, or that we believe to be so. **Smaller is better.**
+A model of computation is given by three things: the programs `P`, the inputs `I` (fixed by the model, never by the author of a program),
+and the event `R` ("the program stops on this input").
+
+| # | Program | Total bits, U1 / U2 | Model: `P` | Inputs: `I` | Event: `R` | Status |
+|---|---|---|---|---|---|---|
+| 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | 1,770 / 1,495 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 80 %**. The paper proof has a gap on badly formed tapes; no counterexample known |
+| 2 | [20 × 12](leaderboard/programs/machine_20x12.txt) | 1,819 / 1,544 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 75 %**. Older version of the 16 × 12 |
+| 3 | [`A2`](leaderboard/programs/A2.blc) | 1,138 / 1,834 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, not reviewed; term tested, not proved: 85 % |
+| 4 | [`H0`](leaderboard/programs/H0.blc) | 1,238 / 1,934 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, internal reviews only; term tested, not proved: 85 % |
+| 5 | [22 × 18](challenge/machine_22x18.txt) | 2,098 / 1,823 | Turing machines | all finite configurations | undefined entry | **proved in Lean** |
+| 6 | [`A`](leaderboard/programs/A.blc) | 1,430 / 2,126 | binary lambda terms | all finite bit strings | becomes an abstraction | set **proved in Lean**; that the term computes it is tested, not proved: 95 % |
+| 7 | [27 × 19](leaderboard/programs/machine_27x19.txt) | 2,209 / 1,934 | Turing machines | all finite configurations | undefined entry | **paper proof** with program-checked parts: 90 % |
+| 8 | [323 × 2](challenge/machine_323x2.txt) | ≈ 4,560 / 4,280 | Turing machines | all finite configurations | undefined entry | **paper proof**, not reviewed: 85 % |
+
+*Not ranked yet:* the [20 × 18 machine on a periodic background](challenge/machine_20x18_periodic.txt), **proved in Lean**. Its interpreter is not written.
+
+**Total bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program after compression.
+A language made to measure for one program therefore pays for itself in its interpreter. We use two very different languages: `U1` is
+binary lambda calculus, `U2` a small imperative language. The order is by the larger of the two totals. **We say that a program beats another
+only if it does so in both columns.** For example, `A2` and the 22 × 18 machine cannot be compared: each one wins once.
+
+These numbers are upper bounds, and the method is a proposal: [`leaderboard/`](leaderboard/README.md) explains it, with its weak points and
+a script that recomputes the table. The percentages are the personal estimates of the authors. Improvements, even unlikely candidates, are welcome.
+
 ### The same table, three questions
 
 The degree does not belong to the table alone. It depends on the table, the set of inputs, and the halting condition.
@@ -73,6 +100,7 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 ## What this is not
 
 - **For the 22 × 18 table, only halting on finite tapes is intermediate**: see "The same table, three questions" above.
+- **Not a proof about the other programs of the leaderboard**: each line gives its own status.
 - **Not "natural" machines**: they were built for this purpose. They are not claimed to be the smallest.
 - **Not a proof about the 2-symbol version** in `challenge/`, which is still on paper only.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
@@ -127,6 +155,7 @@ its full halting set is complete.
 | File | Content |
 |---|---|
 | `challenge/` | the 22 × 18 and 20 × 18 tables, a 2-symbol version, a simulator, the rules (outside Lean) |
+| `leaderboard/` | the ranking of all models: programs, interpreters, script (outside Lean) |
 | `Statement` | all definitions and the two statements about machines |
 | `Main` | the final theorems |
 | `Degree/SetA`, `ExplicitSet` | the set `A`: definition, c.e., undecidable |

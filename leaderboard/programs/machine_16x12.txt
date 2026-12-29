@@ -1,0 +1,18 @@
+# CANDIDATE: 16 states x 12 symbols, 133 instructions. Entry = symbol written, move, new state; . = halt; blank = _
+   _    0    1    a    b    c    f    g    i    j    #    *
+A  jLO  cRA  .    .    .    .    jRA  .    .    .    .    .
+B  .    aRH  bRC  .    .    cLK  fLK  gRB  iRB  jLK  #RB  *RB
+C  .    aRD  bRF  .    .    cRD  fRD  gRE  .    jRE  .    .
+D  _LN  0RD  1RD  aLJ  bRE  cRD  fRD  gRE  .    jRE  .    .
+E  aLI  0LE  1LE  aRE  bRE  *RP  .    .    iLL  jRE  #RP  *LE
+F  _LN  0RF  1RF  aLJ  bRG  cRF  fRF  gRG  .    jRG  .    .
+G  bLI  .    .    aRG  bRG  .    fRM  gLG  iRM  jRG  #LG  *RG
+H  _LN  0RH  1RH  cLJ  cLJ  cRH  fRH  cLJ  .    cLK  .    .
+I  iRI  .    .    aLI  bLI  cLJ  iRI  .    .    jLJ  #RM  *RI
+J  *LI  0LJ  1LJ  aRB  bRB  cLJ  fLJ  gLJ  fRM  jLJ  .    *LJ
+K  .    0LK  1LK  0LK  1LK  cLK  fLK  gLK  iLL  .    #LL  *LK
+L  _RM  .    .    .    .    .    gRB  gLL  iRM  .    .    *LL
+M  _LO  0RM  1RM  _RM  _RM  _RM  fRM  fRM  #LJ  _RM  #RM  *RM
+N  .    0LN  1LN  0LN  1LN  fLN  fLN  .    .    .    #LG  *LN
+O  _LO  1LE  0LO  .    .    1LE  fLO  .    .    jLO  iRA  1LE
+P  jLK  0RP  1RP  .    .    .    fRP  gLO  .    gLO  .    *RP

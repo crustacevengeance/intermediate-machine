@@ -9,6 +9,15 @@ and 10 states has this property. In 1999, on the same list, J. Shipman had guess
 quadruples". Friedman counts quadruples and fixed starts; the definition below uses the busy beaver format and all configurations.
 We found no earlier written-out machine, but our search was limited: please tell us if you know one.
 
+Two related sources:
+
+- S. Wolfram, [*A New Kind of Science*](https://www.wolframscience.com/nks/notes-12-4--intermediate-degrees/) (2002, notes to
+  page 1130), shows pictures of an analogue of the Friedberg-Muchnik construction, which uses register machines. The note describes its
+  rules in words and calls them "quite complicated". It gives no table and no size.
+- On [7 May 2020](https://fomarchive.ugent.be/2020-May/022146.html), Friedman asked for bounds on the least number of states of a
+  2-symbol Turing machine whose set of halting *input strings* has a degree strictly between 0 and 0'. The start state is then fixed and
+  the inputs are words. Our 323 × 2 machine is studied on all configurations, so it does not directly answer this question.
+
 **To take part:** [submit a program](https://github.com/crustacevengeance/intermediate-machine/issues/new?template=submission.yml), with a heuristic argument, a paper proof or a Lean proof.
 
 ## Definition: the halting set

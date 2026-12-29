@@ -27,7 +27,7 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | # | Program | Model | Bits, U1 | Bits, U2 | Status |
 |---|---|---|---|---|---|
 | 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 1,770 | 1,495 | not proved, 80 % |
-| 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,096 | 1,792 | Lean for the set, term tested, 95 % |
+| 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,096 | 1,792 | Lean for the set and the term, on well-formed inputs, 95 % |
 | 3 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 1,819 | 1,544 | not proved, 75 % |
 | 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,238 | 1,934 | paper, 85 % |
 | 5 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,098 | 1,823 | **Lean** |
@@ -82,7 +82,8 @@ the table, and the statement `Intermediate (HaltSet M)`.
 For the 20 × 18 machine, add [`IntermediateMachine/M20x18/Table.lean`](IntermediateMachine/M20x18/Table.lean): periodic backgrounds, the table,
 and the statement `Intermediate (HaltSetP [0, 6] [] F)`.
 For the set `A₃`, add [`IntermediateMachine/A3/Rows.lean`](IntermediateMachine/A3/Rows.lean) and the first 55 lines of
-[`IntermediateMachine/A3/Machine.lean`](IntermediateMachine/A3/Machine.lean). No outside expert has read them yet.
+[`IntermediateMachine/A3/Machine.lean`](IntermediateMachine/A3/Machine.lean). For the 1,010-bit term, add
+[`IntermediateMachine/A3/Term/Definitions.lean`](IntermediateMachine/A3/Term/Definitions.lean). No outside expert has read them yet.
 
 ## Theorems
 
@@ -95,6 +96,7 @@ For the set `A₃`, add [`IntermediateMachine/A3/Rows.lean`](IntermediateMachine
 | `IntermediateMachine.machine_of_ce` | every c.e. set, neither empty nor full, is many-one equivalent to the halting problem of some Turing machine on all its configurations |
 | `ExplicitSet.A_intermediate` | an explicit set `A`, defined in a few lines, is c.e. and of intermediate degree |
 | `A3.A₃_intermediate` | the set `A₃`, defined with programs in `S` and `K`, has intermediate degree |
+| `A3.Term.term_computes_A₃` | the 1,010-bit lambda term `A3` computes `A₃` on every well-formed input |
 
 They contain no `sorry` and use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 

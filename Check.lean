@@ -35,3 +35,4 @@ def inputP (n m : ℕ) : Cfg 20 17 := (9, 11 :: (List.replicate m 6 ++ [9, 6]), 
 #print axioms IntermediateMachine.machine_of_ce
 #print axioms ExplicitSet.A_intermediate
 #print axioms A3.A₃_intermediate
+#print axioms A3.Term.term_computes_A₃

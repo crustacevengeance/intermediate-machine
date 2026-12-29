@@ -6,18 +6,52 @@ of Turing machines.**
 This challenge is not new. Harvey Friedman posed it on the FOM mailing list on 24 May 2003: "CHALLENGE. Write down the smallest sized
 TM you can whose acceptance set is an r.e. set of intermediate degree." He also conjectured that no machine with at most 10 symbols
 and 10 states has this property. In 1999, on the same list, J. Shipman had guessed that "it can be done with a few hundred
-quadruples". Friedman counts quadruples and fixed starts; the rules below use the busy beaver format and all configurations.
+quadruples". Friedman counts quadruples and fixed starts; the definition below uses the busy beaver format and all configurations.
 We found no earlier written-out machine, but our search was limited: please tell us if you know one.
+
+## Definition: the halting set
+
+A model of computation fixes a set `C` of *configurations*, coded by natural numbers in a standard way, and says when a machine halts.
+For a machine `M` of the model,
+
+> `H(M)` = the set of all `c` in `C` such that `M`, started from `c`, halts.
+
+**`C` is fixed by the model, not by the author of the machine.** Badly formed configurations count too.
+
+### Category 1: all configurations
+
+| Model | Configurations `C` | Halting |
+|---|---|---|
+| Turing machine, `n` states, `k` symbols | any state, any head position, any tape with finitely many non-blank cells | undefined table entry |
+| `m`-tag system on an alphabet `A` | all words on `A` | the word has fewer than `m` letters |
+| register machine with `k` registers | any instruction, any `k` natural numbers | HALT instruction |
+| Fractran | all integers `>= 1` | no fraction gives an integer |
+| Collatz-like map | all integers `>= 1` | the value 1 is reached |
+
+For another model, say what `C` and halting are before giving the machine. The 22 × 18 machine is in this category.
+
+### Category 2: programs that read a number
+
+For lambda calculus and programming languages, `H(P)` is the set of the natural numbers `n` such that the program `P` halts on `n`.
+The encoding of numbers is a standard one, fixed in advance: for example Church numerals, with "halts" meaning "has a normal form".
+
+This category is separate because it is easier: the author does not have to control badly formed configurations.
+
+*Why not all lambda terms as inputs?* Because no degree would be intermediate. Let `H` be the set of the terms `N` such that `P N` has
+a normal form. By the genericity lemma, if `P N` has a normal form for one unsolvable `N`, then it has one for every `N`. Otherwise
+`H` is empty, or it computes the halting problem: take `N` in `H`, and replace it by a term that first runs a program `x`, and then
+becomes `N` if `x` halts.
 
 ## Rules
 
-1. The machine is written out: `n` states, `k` symbols, one two-way tape, moves L/R. An undefined entry means halt.
-2. The input is *any* configuration: any state, any head position, any tape with finitely many non-blank cells. Let `H(M)` be
-   the set of the configurations from which `M` halts. The author of a machine does not choose which inputs count.
-3. To prove: `H(M)` is not computable, and `H(M)` does not compute the halting problem.
-4. Smaller means fewer states or fewer symbols. The records form a frontier in `(n, k)`, as for busy beavers.
+1. The machine is written out. For Turing machines: `n` states, `k` symbols, one two-way tape, moves L/R.
+2. To prove: `H(M)` is not computable, and `H(M)` does not compute the halting problem.
+3. The two categories have separate records.
+4. Smaller means, for Turing machines, fewer states or fewer symbols. The records form a frontier in `(n, k)`, as for busy beavers.
+   For the other models, see "how to compare sizes" below.
 
-Rule 2 is what makes it hard. With a chosen encoding of the inputs, any universal machine contains sets of every c.e. degree.
+The definition of `C` is what makes category 1 hard: a machine must do no extra computation on badly formed tapes. With an encoding of
+the inputs chosen by the author, any universal machine contains sets of every c.e. degree.
 
 A weaker target is also interesting: undecidable but not many-one complete. P. Michel asked in 1993 (section 7.4 of his paper)
 whether this happens for 2 symbols and `k` states with `4 <= k <= 23`, for inputs written as finite words.
@@ -54,7 +88,7 @@ same, with 4,755,575 steps.
 ## Other models, and how to compare sizes
 
 **Use your favourite model of computation**: tag systems, Fractran, register machines, lambda calculus, cellular automata... Make the
-smallest program you can, with the same rule: *every* input of the model counts, not only well-formed ones.
+smallest program you can, with the halting set defined above.
 
 **We are still looking for a good way to compare sizes between models.** The numbers below are rough notes, not a ranking.
 
@@ -73,7 +107,7 @@ smallest program you can, with the same rule: *every* input of the model counts,
 A 2-symbol table of 1,700 bits has about 140 to 160 states. This is a count, not a construction: it only suggests that 323 can be
 improved a lot.
 
-## What is known about small machines
+## What is known about small Turing machines
 
 Halting from every finite configuration is decidable for one state, for one symbol, and for 2 × 2, 3 × 2 and 2 × 3 (states ×
 symbols). So a record must lie outside these classes. References: Herman 1968; Pavlotskaya 1973 and 1978; for 2 × 3, the Lean

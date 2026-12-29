@@ -24,6 +24,8 @@ by constants of several hundred bits. So we use two:
 | interpreter of Turing machines | 947 bits | 672 bits |
 | interpreter of binary lambda calculus | 220 bits | 916 bits |
 
+Binary lambda calculus and the idea of its short self-interpreter are due to J. Tromp.
+
 ## Weak points
 
 1. **The totals are estimates.** The interpreters read a simpler format, slightly longer than `D(p)`. The decoder is not written. It would be
@@ -46,7 +48,7 @@ after time `m`. The proof follows Kučera (1986), like the proof for `A`.
 
 **`H0`** (1,113 bits, same input). Programs are terms in `S`, `K` and a symbol that reads bits. A program `p` may choose a number only if the measure of the
 programs that stop after this number is smaller than `4^-|p|`. The set is K-trivial and not computable, so its degree is intermediate
-(cost functions: Nies and others). An earlier version tested the cost too early, and its set was complete.
+(Downey, Hirschfeldt, Nies, Stephan 2003). An earlier version tested the cost too early, and its set was complete.
 
 **16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. The proof
 that badly formed tapes add nothing has a gap: we cannot yet exclude that the program text absorbs foreign cells for ever. About 150 million
@@ -56,5 +58,5 @@ random badly formed tapes were run on the 16 × 12 machine without finding a cou
 
 ## Adding a program
 
-Give the model (`P`, `I`, `R`), the program in full, and an honest status: proved in Lean, proved on paper, not proved but probable, or
+Give the model (`P`, `I`, `R`), the program in full, the authors (mechanism, program, proof, AI models: all in one cell), and an honest status: proved in Lean, proved on paper, not proved but probable, or
 candidate with a percentage, even a small one. For a new model, also give an interpreter, or ask for help to write one.

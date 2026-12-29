@@ -21,18 +21,21 @@ Programs whose halting set is strictly between decidable and complete, or that w
 A model of computation is given by three things: the programs `P`, the inputs `I` (fixed by the model, never by the author of a program),
 and the event `R` ("the program stops on this input").
 
-| # | Program | Total bits, U1 / U2 | Model: `P` | Inputs: `I` | Event: `R` | Status |
-|---|---|---|---|---|---|---|
-| 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | 1,770 / 1,495 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 80 %**. The paper proof has a gap on badly formed tapes; no counterexample known |
-| 2 | [20 × 12](leaderboard/programs/machine_20x12.txt) | 1,819 / 1,544 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 75 %**. Older version of the 16 × 12 |
-| 3 | [`A2`](leaderboard/programs/A2.blc) | 1,138 / 1,834 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, not reviewed; term tested, not proved: 85 % |
-| 4 | [`H0`](leaderboard/programs/H0.blc) | 1,238 / 1,934 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, internal reviews only; term tested, not proved: 85 % |
-| 5 | [22 × 18](challenge/machine_22x18.txt) | 2,098 / 1,823 | Turing machines | all finite configurations | undefined entry | **proved in Lean** |
-| 6 | [`A`](leaderboard/programs/A.blc) | 1,430 / 2,126 | binary lambda terms | all finite bit strings | becomes an abstraction | set **proved in Lean**; that the term computes it is tested, not proved: 95 % |
-| 7 | [27 × 19](leaderboard/programs/machine_27x19.txt) | 2,209 / 1,934 | Turing machines | all finite configurations | undefined entry | **paper proof** with program-checked parts: 90 % |
-| 8 | [323 × 2](challenge/machine_323x2.txt) | ≈ 4,560 / 4,280 | Turing machines | all finite configurations | undefined entry | **paper proof**, not reviewed: 85 % |
+| # | Program | Total bits, U1 / U2 | Model: `P` | Inputs: `I` | Event: `R` | Status | Authors |
+|---|---|---|---|---|---|---|---|
+| 1 | [16 × 12](leaderboard/programs/machine_16x12.txt) | 1,770 / 1,495 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 80 %**. The paper proof has a gap on badly formed tapes; no counterexample known | Kučera, crustacevengeance, Claude Opus 5.6 |
+| 2 | [20 × 12](leaderboard/programs/machine_20x12.txt) | 1,819 / 1,544 | Turing machines | all finite configurations | undefined entry | **not proved, probable: 75 %**. Older version of the 16 × 12 | Kučera, crustacevengeance, Claude Opus 5.6 |
+| 3 | [`A2`](leaderboard/programs/A2.blc) | 1,138 / 1,834 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, not reviewed; term tested, not proved: 85 % | Kučera, crustacevengeance, Claude Opus 5.6 |
+| 4 | [`H0`](leaderboard/programs/H0.blc) | 1,238 / 1,934 | binary lambda terms | all finite bit strings | becomes an abstraction | **paper proof**, internal reviews only; term tested, not proved: 85 % | Downey, Hirschfeldt, Nies, Stephan, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
+| 5 | [22 × 18](challenge/machine_22x18.txt) | 2,098 / 1,823 | Turing machines | all finite configurations | undefined entry | **proved in Lean** | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
+| 6 | [`A`](leaderboard/programs/A.blc) | 1,430 / 2,126 | binary lambda terms | all finite bit strings | becomes an abstraction | set **proved in Lean**; that the term computes it is tested, not proved: 95 % | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
+| 7 | [27 × 19](leaderboard/programs/machine_27x19.txt) | 2,209 / 1,934 | Turing machines | all finite configurations | undefined entry | **paper proof** with program-checked parts: 90 % | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
+| 8 | [323 × 2](challenge/machine_323x2.txt) | ≈ 4,560 / 4,280 | Turing machines | all finite configurations | undefined entry | **paper proof**, not reviewed: 85 % | Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6 |
 
 *Not ranked yet:* the [20 × 18 machine on a periodic background](challenge/machine_20x18_periodic.txt), **proved in Lean**. Its interpreter is not written.
+(Authors: Kučera, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6.)
+
+**Authors** puts together, without distinction, the people whose mechanism is used, those who built the program, those who proved it, and the AI models used.
 
 **Total bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program after compression.
 A language made to measure for one program therefore pays for itself in its interpreter. We use two very different languages: `U1` is
@@ -203,6 +206,7 @@ the published ones.
 - A. A. Muchnik, *On the unsolvability of the problem of reducibility in the theory of algorithms*, Dokl. Akad. Nauk SSSR 108 (1956).
 - J. C. Shepherdson, *Machine configuration and word problems of given degree of unsolvability*, Z. Math. Logik Grundlagen Math. 11 (1965).
 - A. Kučera, *An alternative, priority-free, solution to Post's problem*, MFCS 1986, LNCS 233.
+- R. Downey, D. Hirschfeldt, A. Nies, F. Stephan, *Trivial reals*, Proc. 7th and 8th Asian Logic Conferences (2003).
 
 ## License
 

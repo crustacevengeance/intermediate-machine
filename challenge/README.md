@@ -1,4 +1,4 @@
-# Challenge: a small Turing machine of intermediate degree
+# Challenge: a small machine of intermediate degree
 
 **Find a Turing machine, as small as possible, whose halting problem is undecidable but strictly easier than the halting problem
 of Turing machines.**
@@ -52,21 +52,27 @@ Sutner (2009) makes a similar remark about priority constructions: the set is in
 For `n = 4` the 22 × 18 machine loops for `m = 2, 3`, and halts for `m = 4` after 875,752 steps. The 2-symbol version does the
 same, with 4,755,575 steps.
 
-## Comparing sizes across models
+## Other models, and how to compare sizes
 
-There is no exact exchange rate between models. Two numbers help.
+**Use your favourite model of computation**: tag systems, Fractran, register machines, lambda calculus, cellular automata... Make the
+smallest program you can, with the same rule: *every* input of the model counts, not only well-formed ones.
 
-- **An explicit translation** gives an upper bound in the other model: 22 × 18 becomes 323 × 2 here.
-- **Description length** counts bits. A table with `n` states, `k` symbols and `d` defined entries is one of
-  `C(nk, d) * (2nk)^d` tables, so it takes `log2 C(nk, d) + d log2(2nk)` bits (states and symbols are not renamed).
+**We are still looking for a good way to compare sizes between models.** The numbers below are rough notes, not a ranking.
 
-| Machine | Bits |
+- *Idea.* Fix one universal model `U`. For each model `M`, write in `U` a compiler `C_M` that reads a compressed binary string `P`,
+  turns it into a program of `M`, and runs it. The size of a program is `|C_M| + |P|`. Inside one model only `|P|` matters. A
+  language invented to make the program tiny pays for it in `|C_M|`. The choice of `U` is open; suggestions are welcome.
+- *Rule for now.* A machine beats a record from another model if it is smaller than the best known explicit translation of that
+  record. For example, a 2-symbol machine with 150 states would clearly beat our 323 × 2.
+- *Rough size in bits* of the table, counting machines that differ only by the names of states and symbols once:
+
+| Machine | Bits, approximately |
 |---|---|
-| 22 × 18, 152 entries | about 1,840 |
-| 323 × 2, 531 entries | about 5,920 |
+| 22 × 18, 152 entries | 1,700 |
+| 323 × 2, 531 entries | 3,700 |
 
-A 2-symbol machine with about 106 states already has 1,840 bits of room. This is a count, not a theorem: it suggests that 323 can be
-improved a lot, but it does not produce a machine. In binary lambda calculus the size of a program is directly its number of bits.
+A 2-symbol table of 1,700 bits has about 140 to 160 states. This is a count, not a construction: it only suggests that 323 can be
+improved a lot.
 
 ## What is known about small machines
 

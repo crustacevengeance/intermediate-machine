@@ -11,6 +11,14 @@ So the halting problem of `M` is strictly between "decidable" and "as hard as th
 showed that every c.e. degree is the degree of the halting problem of some Turing machine on all its configurations.
 No mathematical novelty is claimed.
 
+**The challenge: how small can such a machine be?** H. Friedman asked this in 2003. The theorem above gives a machine that exists but is huge. We also propose
+an explicit candidate with **22 states and 18 symbols**, and we invite you to find smaller ones: see [`challenge/`](challenge/README.md).
+
+| | Machine of the theorem | 22 × 18 candidate |
+|---|---|---|
+| Transition table | not written, huge | written: [`challenge/machine_22x18.txt`](challenge/machine_22x18.txt) |
+| Proof | complete, in Lean | **on paper only, not in Lean, not reviewed by an outside expert** |
+
 ## What we would like to have reviewed
 
 **Does [`IntermediateMachine/Statement.lean`](IntermediateMachine/Statement.lean) say what the sentence above says?**
@@ -29,8 +37,8 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 
 ## What this is not
 
-- **Not a small machine, and not a written table.** The theorem says that `M` exists. The construction is effective, but the
-  table would be huge.
+- **Not a proof about the 22 × 18 machine.** The Lean theorem says that some machine `M` exists. The construction is effective,
+  but its table would be huge. The 22 × 18 candidate is a different machine.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
 - **Not the first formal proof of the existence of intermediate degrees.** See for instance
   [friedberg-muchnik-lean](https://github.com/aaslyan/friedberg-muchnik-lean) and
@@ -62,6 +70,7 @@ its full halting set is complete.
 
 | File | Content |
 |---|---|
+| `challenge/` | the 22 × 18 candidate, a 2-symbol version, a simulator, the rules (outside Lean) |
 | `Statement` | all definitions and the two statements about machines |
 | `Main` | the final theorems |
 | `Degree/SetA`, `ExplicitSet` | the set `A`: definition, c.e., undecidable |

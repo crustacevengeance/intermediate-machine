@@ -42,3 +42,4 @@ def inputP (n m : ℕ) : Cfg 20 17 := (9, 11 :: (List.replicate m 6 ++ [9, 6]), 
 #print axioms A4.A₄_intermediate
 #print axioms A4.Term.outcome_zeros
 #print axioms A4.Term.term_halting_intermediate
+#print axioms IntermediateMachine.machine22x18_periodic_left

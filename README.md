@@ -50,7 +50,7 @@ The degree does not belong to the table alone. It depends on the table, the set 
 |---|---|---|---|
 | all finite tapes | the machine halts | strictly between `0` and `0'` | Lean, `machine22x18_intermediate` |
 | all finite tapes | the machine enters a cycle | `0'` | Lean, `machine22x18_cycles` |
-| tapes `...iiii # 0^n`: infinite and periodic on the left | the machine halts | `0'` | on paper only, see [`challenge/`](challenge/README.md) |
+| tapes `...iiii # 0^n`: infinite and periodic on the left | the machine halts | `0'` | Lean, `machine22x18_periodic_left` (see [`challenge/`](challenge/README.md)) |
 
 So the complete behaviour of the machine is as hard as the halting problem. Only its halting on finite tapes is easier.
 
@@ -184,6 +184,7 @@ its full halting set is complete.
 | `Machine/Rounds`, `FiniteTapes`, `Assembly` | halting from the start of a round; finite tapes; the two reductions |
 | `A4/` | the 650-bit term `A4`: set, term, and the final theorem in `Term/Halting`; by gamer6969795 |
 | `M22x18/Table`, `Main` | the 22 × 18 table and its statement; the final theorem |
+| `M22x18/PeriodicLeft` | the tapes `...iiii # 0^n`: their halting problem is complete |
 | `M22x18/CyclesStatement`, `Cycles` | the cycles of the 22 × 18 machine: statement and proof |
 | `M16x12/Table`, `Main` | the 16 × 12 table and its statement; the final theorem |
 | `M16x12/` (other files) | the proof for the 16 × 12 machine |

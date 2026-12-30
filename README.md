@@ -215,6 +215,9 @@ the published ones.
 
 ## Credits
 
+- The files in [`IntermediateMachine/H0/KTrivial/Upstream/`](IntermediateMachine/H0/KTrivial/Upstream) (prefix-free complexity and the
+  Kraft–Chaitin theorem) are copied from [formal-papers](https://github.com/google-deepmind/formal-papers) by Google DeepMind,
+  Apache License 2.0; only their import lines are changed.
 - The oracle computability layer comes from [friedberg-muchnik-lean](https://github.com/aaslyan/friedberg-muchnik-lean)
   (Apache-2.0), used as a dependency, unchanged.
 - The Lean code and this text were written by an AI assistant (Claude), directed by the author of this repository,

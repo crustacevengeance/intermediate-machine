@@ -12,3 +12,4 @@ import IntermediateMachine.A4.Term.Halting
 import IntermediateMachine.M22x18.PeriodicLeft
 import IntermediateMachine.H0.Term.Halting
 import IntermediateMachine.H0.NotComputable
+import IntermediateMachine.H0.KTrivial.Main

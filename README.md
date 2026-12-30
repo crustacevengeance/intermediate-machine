@@ -26,7 +26,7 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 
 | # | Program | Model | Bits, U1 | Bits, U2 | Status |
 |---|---|---|---|---|---|
-| 1 | [`A4`](leaderboard/programs/A4.blc), by gamer6969795 | lambda term | 870 | 1,566 | paper, 93 % |
+| 1 | [`A4`](leaderboard/programs/A4.blc), by gamer6969795 | lambda term | 870 | 1,566 | [paper](leaderboard/proofs/A4.md), 93 % |
 | 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,230 | 1,926 | **Lean** |
 | 3 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 2,013 | 1,738 | **Lean** |
 | 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,333 | 2,029 | paper, 85 % |

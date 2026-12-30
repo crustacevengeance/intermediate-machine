@@ -7,3 +7,5 @@ import IntermediateMachine.A3.Term.Main
 import IntermediateMachine.A3.Term.Halting
 import IntermediateMachine.M22x18.Term.DegreeSet
 import IntermediateMachine.M16x12.Main
+import IntermediateMachine.A4.Term.Main
+import IntermediateMachine.A4.Term.Halting

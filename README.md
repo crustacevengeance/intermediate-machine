@@ -26,7 +26,7 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 
 | # | Program | Model | Bits, U1 | Bits, U2 | Status |
 |---|---|---|---|---|---|
-| 1 | [`A4`](leaderboard/programs/A4.blc), by gamer6969795 | lambda term | 870 | 1,566 | [paper](leaderboard/proofs/A4.md), 93 % |
+| 1 | [`A4`](leaderboard/programs/A4.blc), by gamer6969795 | lambda term | 870 | 1,566 | **[Lean](IntermediateMachine/A4/Term/Halting.lean)** |
 | 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,230 | 1,926 | **Lean** |
 | 3 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 2,013 | 1,738 | **Lean** |
 | 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,333 | 2,029 | paper, 85 % |
@@ -182,6 +182,7 @@ its full halting set is complete.
 | `Machine/Programs`, `RegisterMachine` | register programs with bounded loops; rounds started from anything |
 | `Machine/TapeTable` | the Turing machine table simulates the registers, also on badly formed tapes |
 | `Machine/Rounds`, `FiniteTapes`, `Assembly` | halting from the start of a round; finite tapes; the two reductions |
+| `A4/` | the 650-bit term `A4`: set, term, and the final theorem in `Term/Halting`; by gamer6969795 |
 | `M22x18/Table`, `Main` | the 22 × 18 table and its statement; the final theorem |
 | `M22x18/CyclesStatement`, `Cycles` | the cycles of the 22 × 18 machine: statement and proof |
 | `M16x12/Table`, `Main` | the 16 × 12 table and its statement; the final theorem |
@@ -214,7 +215,8 @@ the published ones.
 
 - The oracle computability layer comes from [friedberg-muchnik-lean](https://github.com/aaslyan/friedberg-muchnik-lean)
   (Apache-2.0), used as a dependency, unchanged.
-- The Lean code and this text were written by an AI assistant (Claude), directed by the author of this repository.
+- The Lean code and this text were written by an AI assistant (Claude), directed by the author of this repository,
+  except the term `A4`, its Lean proof (`IntermediateMachine/A4/`) and its paper proof, which were submitted by gamer6969795.
 
 ## References
 

@@ -29,7 +29,7 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | 1 | [`A4`](leaderboard/programs/A4.blc), by gamer6969795 | lambda term | 870 | 1,566 | **[Lean](IntermediateMachine/A4/Term/Halting.lean)** |
 | 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,230 | 1,926 | **Lean** |
 | 3 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 2,013 | 1,738 | **Lean** |
-| 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,333 | 2,029 | paper, 85 % |
+| 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,333 | 2,029 | **[Lean](IntermediateMachine/H0/Term/Halting.lean)** |
 | 5 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 2,064 | 1,789 | not proved, 75 % |
 | 6 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,595 | 2,291 | Lean for the set and the term, on well-formed inputs, 95 % |
 | 7 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,384 | 2,109 | **Lean** |
@@ -182,6 +182,7 @@ its full halting set is complete.
 | `Machine/Programs`, `RegisterMachine` | register programs with bounded loops; rounds started from anything |
 | `Machine/TapeTable` | the Turing machine table simulates the registers, also on badly formed tapes |
 | `Machine/Rounds`, `FiniteTapes`, `Assembly` | halting from the start of a round; finite tapes; the two reductions |
+| `H0/` | the 1,113-bit term `H0`: the set, the term, and the final theorem in `Term/Halting` |
 | `A4/` | the 650-bit term `A4`: set, term, and the final theorem in `Term/Halting`; by gamer6969795 |
 | `M22x18/Table`, `Main` | the 22 × 18 table and its statement; the final theorem |
 | `M22x18/PeriodicLeft` | the tapes `...iiii # 0^n`: their halting problem is complete |

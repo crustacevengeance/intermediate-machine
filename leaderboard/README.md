@@ -69,7 +69,9 @@ also [proved in Lean](../IntermediateMachine/A3/Term/Main.lean), for every input
 
 **`H0`** (1,113 bits, same input). Programs are terms in `S`, `K` and a symbol that reads bits. A program `p` may choose a number only if the measure of the
 programs that stop after this number is smaller than `4^-|p|`. The set is K-trivial and not computable, so its degree is intermediate
-(Downey, Hirschfeldt, Nies, Stephan 2003). An earlier version tested the cost too early, and its set was complete.
+(Downey, Hirschfeldt, Nies, Stephan 2003). That the halting set of the term over all finite bit strings has intermediate degree is
+[proved in Lean](../IntermediateMachine/H0/Term/Halting.lean), by a direct argument on an uneven split of Omega; K-triviality itself is not formalised.
+An earlier version tested the cost too early, and its set was complete.
 
 **16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. For the
 16 × 12 machine the halting set on all finite configurations is [proved in Lean](../IntermediateMachine/M16x12/Main.lean) to have intermediate

@@ -45,6 +45,15 @@ Binary lambda calculus and the idea of its short self-interpreter are due to J. 
 term computes the set is also [proved in Lean](../IntermediateMachine/M22x18/Term/Main.lean), on every input of the form `0^n 1 0^k`.
 The theorem does not cover the other bit strings.
 
+**`A4`** (650 bits, [file](programs/A4.blc), by gamer6969795). The mechanism is that of `A3` (Kučera 1986); the program language, the watched set and the term
+are new. Programs are binary trees over one combinator `X`: `0` is `X`, `1 t u` is `(t u)`, and `X x = (x K') S'`, evaluated by value; each reduction of `S'` is
+one tick. The input is the text of a tree `n`, then `m` bits. Row `n` watches all the trees of depth at most `|n|`, each started on `X`. Each time one of them
+stops, at tick `c`, `n` is restarted on the numeral `c`, where `0` is `X` and `c + 1` is `\x. x c`. The pair `(n, m)` is accepted if `n` stops and its last restart
+was before tick `m`. The author claims an intermediate degree for the halting set over **all** finite bit strings, with a proof on paper; a Lean proof is in
+preparation. Our check: one reading of the proof, which found no error (the universality of the tree language is only sketched), and a comparison of the term with a
+separate simulator, on all inputs of at most 8 bits with `|n| <= 5`, and of variants whose watched depth is fixed at 2, 3 or 4,
+on 10,700 longer random inputs. No disagreement. The text of the proof is not in this repository yet.
+
 **`A3`** (1,010 bits). Programs are terms in `S` and `K`: `00` is `S`, `01` is `K`, `1 t u` is an application, and a word is continued by zeros for ever.
 They are run by a machine that counts the reductions of `S`. A program stops when a combinator lacks arguments. The input codes a word `n` (each bit
 `b` written `1b`, in reverse order), then `0`, then `m` bits. Row `n` watches all the programs of length `2^|n|`, started without argument. Each time one

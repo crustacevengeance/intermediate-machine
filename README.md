@@ -26,15 +26,16 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 
 | # | Program | Model | Bits, U1 | Bits, U2 | Status |
 |---|---|---|---|---|---|
-| 1 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,230 | 1,926 | **Lean** |
-| 2 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 2,013 | 1,738 | **Lean** |
-| 3 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,333 | 2,029 | paper, 85 % |
-| 4 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 2,064 | 1,789 | not proved, 75 % |
-| 5 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,595 | 2,291 | Lean for the set and the term, on well-formed inputs, 95 % |
-| 6 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,384 | 2,109 | **Lean** |
-| 7 | [20 × 18](challenge/machine_20x18_periodic.txt), periodic background | Turing machine | 2,423 | 2,385 | **Lean** |
-| 8 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,548 | 2,273 | paper, 90 % |
-| 9 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 8,580 | ≈ 8,300 | paper, 85 % |
+| 1 | [`A4`](leaderboard/programs/A4.blc), by gamer6969795 | lambda term | 870 | 1,566 | paper, 93 % |
+| 2 | [`A3`](leaderboard/programs/A3.blc) | lambda term | 1,230 | 1,926 | **Lean** |
+| 3 | [16 × 12](leaderboard/programs/machine_16x12.txt) | Turing machine | 2,013 | 1,738 | **Lean** |
+| 4 | [`H0`](leaderboard/programs/H0.blc) | lambda term | 1,333 | 2,029 | paper, 85 % |
+| 5 | [20 × 12](leaderboard/programs/machine_20x12.txt) | Turing machine | 2,064 | 1,789 | not proved, 75 % |
+| 6 | [`A`](leaderboard/programs/A.blc) | lambda term | 1,595 | 2,291 | Lean for the set and the term, on well-formed inputs, 95 % |
+| 7 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,384 | 2,109 | **Lean** |
+| 8 | [20 × 18](challenge/machine_20x18_periodic.txt), periodic background | Turing machine | 2,423 | 2,385 | **Lean** |
+| 9 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,548 | 2,273 | paper, 90 % |
+| 10 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 8,580 | ≈ 8,300 | paper, 85 % |
 
 **Bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program as this interpreter reads it. `U1` is binary
 lambda calculus, `U2` a small imperative language. The order is by the larger total. **We say that a program beats another only if it does so

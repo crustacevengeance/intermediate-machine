@@ -35,7 +35,8 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | 7 | [22 × 18](challenge/machine_22x18.txt) | Turing machine | 2,384 | 2,109 | **Lean** |
 | 8 | [20 × 18](challenge/machine_20x18_periodic.txt), periodic background | Turing machine | 2,423 | 2,385 | **Lean** |
 | 9 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,548 | 2,273 | paper, 90 % |
-| 10 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 8,580 | ≈ 8,300 | paper, 85 % |
+| 10 | [`High`](leaderboard/programs/High.blc), a **high** set | lambda term | 3,027 | 3,723 | set on [paper](leaderboard/proofs/High.md), term tested, 80 % |
+| 11 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 8,580 | ≈ 8,300 | paper, 85 % |
 
 **Bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program as this interpreter reads it. `U1` is binary
 lambda calculus, `U2` a small imperative language. The order is by the larger total. **We say that a program beats another only if it does so

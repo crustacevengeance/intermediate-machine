@@ -80,6 +80,7 @@ const E=[
 ['20 × 18','challenge/machine_20x18_periodic.txt',['Turing machine on a periodic background','the background “… _ i _ i” on the left and blank on the right, changed on finitely many cells; any state, any head position','the machine reaches an undefined entry'],2423,2385,'proved','Proved in Lean','Two states fewer than the 22 × 18, but the interpreter must also handle the background, which costs more than it saves.',F],
 ['A','leaderboard/programs/A.blc',LC,1595,2291,'paper','Set and term proved in Lean, on well-formed inputs: 95 %','The proof for the term is in IntermediateMachine/M22x18/Term. It covers the inputs 0^n 1 0^k. The other bit strings are not covered.',F],
 ['27 × 19','leaderboard/programs/machine_27x19.txt',TM,2548,2273,'paper','Proved on paper: 90 %','Some parts are checked by program.',F],
+['High','leaderboard/programs/High.blc',LC,3027,3723,'paper','Set proved on paper, term tested: 80 %','The halting set is <b>high</b>: the longest halting time eventually exceeds every computable function, and still does not compute the halting problem. <a href="'+G+'leaderboard/proofs/High.md">Definition, proof and tests</a>. That the term computes this set is tested, not proved.','Shoenfield, Sacks, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6'],
 ['323 × 2','challenge/machine_323x2.txt',TM,8580,8300,'paper','Proved on paper: 85 %','Not reviewed. The totals are approximate.',F]];
 let key='max',show='all';
 const val=e=>key=='u1'?e[3]:key=='u2'?e[4]:Math.max(e[3],e[4]);

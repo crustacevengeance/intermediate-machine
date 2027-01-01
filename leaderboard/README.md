@@ -74,6 +74,10 @@ programs that stop after this number is smaller than `4^-|p|`. The set is K-triv
 [proved K-trivial in Lean](../IntermediateMachine/H0/KTrivial/Main.lean); the halting set of the term has the same Turing degree.
 An earlier version tested the cost too early, and its set was complete.
 
+**`High`** (2,807 bits, [file](programs/High.blc)). Another kind of intermediate set: it is *high*, so its longest halting time eventually exceeds every computable function,
+and it still does not compute the halting problem. The construction is an infinite-injury thickness lemma (Shoenfield, Sacks) run on `S`, `K` programs. That the set is high and incomplete is
+[proved on paper](proofs/High.md). That the term computes the set on all finite bit strings is tested, not proved.
+
 **16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. For the
 16 × 12 machine the halting set on all finite configurations is [proved in Lean](../IntermediateMachine/M16x12/Main.lean) to have intermediate
 degree. The 20 × 12 machine is not proved.

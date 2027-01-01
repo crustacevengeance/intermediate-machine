@@ -76,7 +76,7 @@ if __name__ == '__main__':
             tm('22 x 18', '../challenge/machine_22x18.txt'), tm('27 x 19', 'programs/machine_27x19.txt'),
             ('periodic', '20 x 18', turing(f, (2, 1)), d + 41, d + 25),
             tm('323 x 2 (*)', '../challenge/machine_323x2.txt', 9)] + \
-           [('lambda', n, lam(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc')) for n in ('A4', 'A3', 'A2', 'H0', 'A')]
+           [('lambda', n, lam(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc')) for n in ('A4', 'A3', 'A2', 'H0', 'A', 'High')]
     print(f"{'program':14}{'D':>6}{'total, U1':>11}{'total, U2':>11}{'larger':>8}")
     total = lambda r: (interp[r[0]][0] + r[3], interp[r[0]][1] + r[4])
     for r in sorted(rows, key=lambda r: max(total(r))):

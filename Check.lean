@@ -33,6 +33,9 @@ def inputP (n m : ℕ) : Cfg 20 17 := (9, 11 :: (List.replicate m 6 ++ [9, 6]), 
 #print axioms IntermediateMachine.machine187x2_intermediate
 #print axioms IntermediateMachine.machine134x3_intermediate
 #print axioms IntermediateMachine.machine77x4_intermediate
+#print axioms IntermediateMachine.machine189x2_unary_intermediate
+#print axioms IntermediateMachine.machine172x2_words_intermediate
+#print axioms IntermediateMachine.machine172_separate_blank_intermediate
 #print axioms IntermediateMachine.machine20x18_periodic_intermediate
 #print axioms IntermediateMachine.machine22x18_cycles
 #print axioms IntermediateMachine.intermediate_machine

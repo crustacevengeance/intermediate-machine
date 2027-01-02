@@ -108,6 +108,9 @@ For the set `A₃`, add [`IntermediateMachine/A3/Rows.lean`](IntermediateMachine
 | `IntermediateMachine.machine187x2_intermediate` | the 187-state, **2-symbol** machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine134x3_intermediate` | the same for the 134-state, 3-symbol machine |
 | `IntermediateMachine.machine77x4_intermediate` | the same for the 77-state, 4-symbol machine |
+| `IntermediateMachine.machine189x2_unary_intermediate` | a 189-state, 2-symbol machine with a fixed start state: the set of the `N` such that it halts on `1^N` has intermediate degree |
+| `IntermediateMachine.machine172x2_words_intermediate` | a 172-state, 2-symbol machine with a fixed start state: the set of the words over `{0, 1}` on which it halts has intermediate degree |
+| `IntermediateMachine.machine172_separate_blank_intermediate` | the same 172 states with a separate blank symbol, which is never written |
 | `IntermediateMachine.Blocks.intermediate_transfer` | if a machine passes the finite checks of a block code of `M`, and `M` has a halting set of intermediate degree, so does this machine |
 | `IntermediateMachine.machine20x18_periodic_intermediate` | the 20 × 18 machine, on its periodic background, has a halting set of intermediate degree |
 | `IntermediateMachine.machine22x18_cycles` | the set of the finite configurations from which the 22 × 18 machine enters a cycle has degree `0'` |
@@ -204,6 +207,7 @@ its full halting set is complete.
 | `M16x12/` (other files) | the proof for the 16 × 12 machine |
 | `Blocks/` | block codes: the finite checks and the general transfer theorem (`Transfer`) |
 | `FewSymbols/` | the 187 × 2, 134 × 3 and 77 × 4 tables, their checks, and the final theorems (`Main`) |
+| `FixedStart/` | the machines with a fixed start state (189 and 172 states): tables, preamble, final theorems |
 | `M20x18/Table`, `Main` | periodic backgrounds, the 20 × 18 table and its statement; the final theorem |
 | `M20x18/Correspondence`, `Contact`, `Sorting`, `Reductions` | the proof for the 20 × 18 machine |
 | `M22x18/SetA`, `QueueLanguage`, `PrimrecLanguage` | the queue language and the set `A` |
@@ -226,7 +230,7 @@ Some names of lemmas and variables in `M22x18/` and `M20x18/` are French words.
 
 The third command runs the 2-, 3- and 4-state busy beavers in the machine model (6, 21 and 107 steps) and the 22 × 18 machine on one
 input (875,752 steps), then the 20 × 18 machine (875,297 steps), and prints the axioms. The last one checks that the 22 × 18, 20 × 18,
-187 × 2, 134 × 3 and 77 × 4 tables in Lean are the published ones.
+187 × 2, 134 × 3 and 77 × 4 tables in Lean, and the two tables with a fixed start state, are the published ones.
 
 ## Credits
 

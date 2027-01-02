@@ -8,6 +8,8 @@ import IntermediateMachine.A3.Term.Halting
 import IntermediateMachine.M22x18.Term.DegreeSet
 import IntermediateMachine.M16x12.Main
 import IntermediateMachine.FewSymbols.Main
+import IntermediateMachine.FixedStart.M189x2
+import IntermediateMachine.FixedStart.M172x2
 import IntermediateMachine.A4.Term.Main
 import IntermediateMachine.A4.Term.Halting
 import IntermediateMachine.M22x18.PeriodicLeft

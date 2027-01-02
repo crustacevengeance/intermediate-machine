@@ -16,7 +16,8 @@ Two related sources:
   rules in words and calls them "quite complicated". It gives no table and no size.
 - On [7 May 2020](https://fomarchive.ugent.be/2020-May/022146.html), Friedman asked for bounds on the least number of states of a
   2-symbol Turing machine whose set of halting *input strings* has a degree strictly between 0 and 0'. The start state is then fixed and
-  the inputs are words. Our 2-symbol machines (187 × 2, proved in Lean, and 323 × 2) are studied on all configurations, so they do not directly answer this question.
+  the inputs are words. Our machines for this variant have 189 or 172 states, depending on how the question is read: see
+  [Fixed start state](#fixed-start-state-friedmans-question-of-2020) below.
 
 **To take part:** [submit a program](https://github.com/crustacevengeance/intermediate-machine/issues/new?template=submission.yml), with a heuristic argument, a paper proof or a Lean proof.
 
@@ -123,6 +124,31 @@ Sutner (2009) makes a similar remark about priority constructions: the set is in
 
 For `n = 4` the 22 × 18 machine loops for `m = 2, 3`, and halts for `m = 4` after 875,752 steps. The 2-symbol version does the
 same, with 4,755,575 steps.
+
+## Fixed start state: Friedman's question of 2020
+
+Here the machine always starts in the same state, with its head on the first letter of a finite input word, and all other cells are
+blank. This is not category 1, and it is easier: the machine never sees most of the badly formed configurations.
+
+Friedman asks about Turing machines with "only two symbols" and the "set of input strings that lead to halting", and refers to the
+formal definition of Wikipedia. There the blank is a tape symbol but not an input symbol. We are not sure how he counts the blank, so here are
+three readings. All three bounds are **proved in Lean**; the statements have had no outside review yet.
+
+| Reading | Inputs | States | Table | Theorem |
+|---|---|---|---|---|
+| two tape symbols, one of them the blank | the words `1^N` | **189** | [`fixed_start_189x2.txt`](fixed_start_189x2.txt) | `machine189x2_unary_intermediate` |
+| two tape symbols, where the blank is also the letter `0` | all words over `{0, 1}` | **172** | [`fixed_start_172x2.txt`](fixed_start_172x2.txt) | `machine172x2_words_intermediate` |
+| two input symbols `0`, `1` and a separate blank, which is never written | all words over `{0, 1}` | **172** | the same table: the blank is read as `0` | `machine172_separate_blank_intermediate` |
+
+- Both machines simulate the 16 × 12 machine with blocks of 4 cells, like the 187 × 2 machine. They have fewer states than a direct
+  construction because entries that are never read are free, which allows more merging of states.
+- On `1^N`, the 189-state machine first reads `N` as the number of a pair `(m, n)`, in the order (0,1), (1,0), (0,2), (1,1), (2,0), ...
+  (for `N >= 12`), and writes the start of the 16 × 12 machine for this pair.
+- These numbers are upper bounds found by a short search. They are certainly not optimal.
+- *Lower bounds.* Halting is decidable for 3 × 2 (Pavlotskaya 1978) and 2 × 3, so at least 4 states are needed in the first two
+  readings, and at least 3 in the third. We know nothing better.
+
+We have not found an earlier explicit bound, but our search was limited: please tell us if you know one.
 
 ## Other models, and how to compare sizes
 

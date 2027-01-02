@@ -36,11 +36,14 @@ or **[submit a program](https://github.com/crustacevengeance/intermediate-machin
 | 8 | [20 × 18](challenge/machine_20x18_periodic.txt), periodic background | Turing machine | 2,423 | 2,385 | **Lean** |
 | 9 | [27 × 19](leaderboard/programs/machine_27x19.txt) | Turing machine | 2,548 | 2,273 | paper, 90 % |
 | 10 | [`High`](leaderboard/programs/High.blc), a **high** set | lambda term | 3,027 | 3,723 | set on [paper](leaderboard/proofs/High.md), term tested, 80 % |
-| 11 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 8,580 | ≈ 8,300 | paper, 85 % |
+| 11 | [77 × 4](leaderboard/programs/machine_77x4.txt) | Turing machine | ≈ 4,190 | ≈ 3,910 | **Lean** |
+| 12 | [187 × 2](leaderboard/programs/machine_187x2.txt) | Turing machine | ≈ 5,540 | ≈ 5,260 | **Lean** |
+| 13 | [134 × 3](leaderboard/programs/machine_134x3.txt) | Turing machine | ≈ 5,770 | ≈ 5,500 | **Lean** |
+| 14 | [323 × 2](challenge/machine_323x2.txt) | Turing machine | ≈ 8,580 | ≈ 8,300 | paper, 85 % |
 
 **Bits** = size of an interpreter of the model, written in a universal language `U`, + size of the program as this interpreter reads it. `U1` is binary
 lambda calculus, `U2` a small imperative language. The order is by the larger total. **We say that a program beats another only if it does so
-in both columns.** The totals are upper bounds (the line 323 × 2 is approximate; an earlier version
+in both columns.** The totals are upper bounds (the lines marked ≈ are approximate; an earlier version
 counted a compressed size that no interpreter reads, and was too low), the percentages are personal estimates, and [the method](leaderboard/README.md) is a proposal.
 
 ### The same table, three questions
@@ -102,6 +105,10 @@ For the set `A₃`, add [`IntermediateMachine/A3/Rows.lean`](IntermediateMachine
 |---|---|
 | `IntermediateMachine.machine22x18_intermediate` | the 22 × 18 machine has a halting set of intermediate degree |
 | `IntermediateMachine.machine16x12_intermediate` | the 16 × 12 machine has a halting set of intermediate degree |
+| `IntermediateMachine.machine187x2_intermediate` | the 187-state, **2-symbol** machine has a halting set of intermediate degree |
+| `IntermediateMachine.machine134x3_intermediate` | the same for the 134-state, 3-symbol machine |
+| `IntermediateMachine.machine77x4_intermediate` | the same for the 77-state, 4-symbol machine |
+| `IntermediateMachine.Blocks.intermediate_transfer` | if a machine passes the finite checks of a block code of `M`, and `M` has a halting set of intermediate degree, so does this machine |
 | `IntermediateMachine.machine20x18_periodic_intermediate` | the 20 × 18 machine, on its periodic background, has a halting set of intermediate degree |
 | `IntermediateMachine.machine22x18_cycles` | the set of the finite configurations from which the 22 × 18 machine enters a cycle has degree `0'` |
 | `IntermediateMachine.intermediate_machine` | some Turing machine has a halting set of intermediate degree |
@@ -119,7 +126,7 @@ They contain no `sorry` and use only the standard axioms `propext`, `Classical.c
 - **For the 22 × 18 table, only halting on finite tapes is intermediate**: see "The same table, three questions" above.
 - **Not a proof about the other programs of the leaderboard**: each line gives its own status.
 - **Not "natural" machines**: they were built for this purpose. They are not claimed to be the smallest.
-- **Not a proof about the 2-symbol version** in `challenge/`, which is still on paper only.
+- **Not a proof about the 323 × 2 machine** in `challenge/`, which is still on paper only. The 187 × 2 machine is a different one, and is proved.
 - **Not a statement about the blank tape.** The input is an arbitrary configuration.
 - **Not the first formal proof of the existence of intermediate degrees.** See for instance
   [friedberg-muchnik-lean](https://github.com/aaslyan/friedberg-muchnik-lean) and
@@ -144,6 +151,11 @@ Lemmas 1 and 2 give the two reductions between `A` and the halting set (`Frame`)
 after a cut at the edge of the background the two tapes agree again. On a badly formed tape, a cut may happen inside the written part.
 Each such cut uses up a cell for ever, so there are finitely many of them. After that the ruler is clean, and the arguments of
 `Lemma1` and `Lemma2` apply.
+
+**The machines with 2, 3 and 4 symbols.** They simulate the 16 × 12 machine: each of its symbols is coded by a block of 4, 3 or 2 cells. Unused entries and
+similar states were then merged by a program. `Blocks` proves once and for all that two finite checks are enough: (1) started on the right side of any block, the small
+machine does what one step of the 16 × 12 machine does; (2) started in any state, on any cell, it soon halts or reaches the start of such a step. Every block
+stands for some symbol, so no tape is badly formed. The checks are done by the kernel of Lean. These machines use the mechanism of the 16 × 12 machine, not a new one.
 
 ## Idea of the proof for the general theorem
 
@@ -190,6 +202,8 @@ its full halting set is complete.
 | `M22x18/CyclesStatement`, `Cycles` | the cycles of the 22 × 18 machine: statement and proof |
 | `M16x12/Table`, `Main` | the 16 × 12 table and its statement; the final theorem |
 | `M16x12/` (other files) | the proof for the 16 × 12 machine |
+| `Blocks/` | block codes: the finite checks and the general transfer theorem (`Transfer`) |
+| `FewSymbols/` | the 187 × 2, 134 × 3 and 77 × 4 tables, their checks, and the final theorems (`Main`) |
 | `M20x18/Table`, `Main` | periodic backgrounds, the 20 × 18 table and its statement; the final theorem |
 | `M20x18/Correspondence`, `Contact`, `Sorting`, `Reductions` | the proof for the 20 × 18 machine |
 | `M22x18/SetA`, `QueueLanguage`, `PrimrecLanguage` | the queue language and the set `A` |
@@ -211,8 +225,8 @@ Some names of lemmas and variables in `M22x18/` and `M20x18/` are French words.
     python3 challenge/check_table.py
 
 The third command runs the 2-, 3- and 4-state busy beavers in the machine model (6, 21 and 107 steps) and the 22 × 18 machine on one
-input (875,752 steps), then the 20 × 18 machine (875,297 steps), and prints the axioms. The last one checks that the tables in Lean are
-the published ones.
+input (875,752 steps), then the 20 × 18 machine (875,297 steps), and prints the axioms. The last one checks that the 22 × 18, 20 × 18,
+187 × 2, 134 × 3 and 77 × 4 tables in Lean are the published ones.
 
 ## Credits
 

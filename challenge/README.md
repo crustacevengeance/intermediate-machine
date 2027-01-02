@@ -16,7 +16,7 @@ Two related sources:
   rules in words and calls them "quite complicated". It gives no table and no size.
 - On [7 May 2020](https://fomarchive.ugent.be/2020-May/022146.html), Friedman asked for bounds on the least number of states of a
   2-symbol Turing machine whose set of halting *input strings* has a degree strictly between 0 and 0'. The start state is then fixed and
-  the inputs are words. Our 323 × 2 machine is studied on all configurations, so it does not directly answer this question.
+  the inputs are words. Our 2-symbol machines (187 × 2, proved in Lean, and 323 × 2) are studied on all configurations, so they do not directly answer this question.
 
 **To take part:** [submit a program](https://github.com/crustacevengeance/intermediate-machine/issues/new?template=submission.yml), with a heuristic argument, a paper proof or a Lean proof.
 
@@ -87,6 +87,9 @@ whether this happens for 2 symbols and `k` states with `4 <= k <= 23`, for input
 | [`machine_22x18.txt`](machine_22x18.txt) | 22 × 18 | 152 of 396 | **proved in Lean** (`machine22x18_intermediate`); the statement has had no outside review yet |
 | [`machine_20x18_periodic.txt`](machine_20x18_periodic.txt), **category 3** | 20 × 18, background `_ i` on the left, blank on the right | 150 of 360 | **proved in Lean** (`machine20x18_periodic_intermediate`); the statement has had no outside review yet |
 | [`machine_323x2.txt`](machine_323x2.txt) | 323 × 2 | 531 of 646 | the same machine, each symbol coded by 5 binary cells; candidate: proof on paper only, **not in Lean, no outside review** |
+| [`machine_187x2.txt`](../leaderboard/programs/machine_187x2.txt) | 187 × 2 | 346 of 374 | simulates the 16 × 12 machine of the leaderboard; **proved in Lean** (`machine187x2_intermediate`); the statement has had no outside review yet |
+| [`machine_134x3.txt`](../leaderboard/programs/machine_134x3.txt) | 134 × 3 | 360 of 402 | the same (`machine134x3_intermediate`) |
+| [`machine_77x4.txt`](../leaderboard/programs/machine_77x4.txt) | 77 × 4 | 256 of 308 | the same (`machine77x4_intermediate`) |
 
 The 22 × 18 machine was built for this purpose; it is not a "natural" machine, and it is certainly not optimal.
 
@@ -133,7 +136,7 @@ smallest program you can, with the halting set defined above.
   turns it into a program of `M`, and runs it. The size of a program is `|C_M| + |P|`. Inside one model only `|P|` matters. A
   language invented to make the program tiny pays for it in `|C_M|`. The choice of `U` is open; suggestions are welcome.
 - *Rule for now.* A machine beats a record from another model if it is smaller than the best known explicit translation of that
-  record. For example, a 2-symbol machine with 150 states would clearly beat our 323 × 2.
+  record. For example, our 187 × 2 clearly beats our 323 × 2.
 - *Rough size in bits* of the table, counting machines that differ only by the names of states and symbols once:
 
 | Machine | Bits, approximately |

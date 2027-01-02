@@ -58,7 +58,7 @@ The question is how small such a program can be, in any model of computation. Sm
 A language made to measure for one program therefore pays for itself in its interpreter.</p>
 <p>We use two universal languages: U1 is binary lambda calculus, U2 is a small imperative language. The default order uses the larger of the two totals.
 We say that a program beats another only if both of its totals are smaller.</p>
-<p>The totals are upper bounds (the line 323 × 2 is approximate), and the method is a proposal. An earlier version counted a compressed size that no interpreter reads, and was too low. The percentages are the personal estimates of the authors.</p>
+<p>The totals are upper bounds (the lines marked ≈ are approximate), and the method is a proposal. An earlier version counted a compressed size that no interpreter reads, and was too low. The percentages are the personal estimates of the authors.</p>
 <p>“Authors” puts together, without distinction, the people whose mechanism is used, those who built the program, those who proved it, and the AI models used.</p>
 
 <h2>Add a program</h2>
@@ -81,13 +81,16 @@ const E=[
 ['A','leaderboard/programs/A.blc',LC,1595,2291,'paper','Set and term proved in Lean, on well-formed inputs: 95 %','The proof for the term is in IntermediateMachine/M22x18/Term. It covers the inputs 0^n 1 0^k. The other bit strings are not covered.',F],
 ['27 × 19','leaderboard/programs/machine_27x19.txt',TM,2548,2273,'paper','Proved on paper: 90 %','Some parts are checked by program.',F],
 ['High','leaderboard/programs/High.blc',LC,3027,3723,'paper','Set proved on paper, term tested: 80 %','The halting set is <b>high</b>: the longest halting time eventually exceeds every computable function, and still does not compute the halting problem. <a href="'+G+'leaderboard/proofs/High.md">Definition, proof and tests</a>. That the term computes this set is tested, not proved.','Shoenfield, Sacks, crustacevengeance, Claude Fable 5.2, Claude Opus 5.6'],
+['77 × 4','leaderboard/programs/machine_77x4.txt',TM,4190,3910,'proved','Proved in Lean','<a href="'+G+'IntermediateMachine/FewSymbols/Main.lean">Lean theorem</a>. Simulates the 16 × 12 with blocks of 2 cells. The totals are approximate.',O],
+['187 × 2','leaderboard/programs/machine_187x2.txt',TM,5540,5260,'proved','Proved in Lean','<a href="'+G+'IntermediateMachine/FewSymbols/Main.lean">Lean theorem</a>. Simulates the 16 × 12 with blocks of 4 cells. The totals are approximate.',O],
+['134 × 3','leaderboard/programs/machine_134x3.txt',TM,5770,5500,'proved','Proved in Lean','<a href="'+G+'IntermediateMachine/FewSymbols/Main.lean">Lean theorem</a>. Simulates the 16 × 12 with blocks of 3 cells. The totals are approximate.',O],
 ['323 × 2','challenge/machine_323x2.txt',TM,8580,8300,'paper','Proved on paper: 85 %','Not reviewed. The totals are approximate.',F]];
 let key='max',show='all';
 const val=e=>key=='u1'?e[3]:key=='u2'?e[4]:Math.max(e[3],e[4]);
 const num=n=>n.toLocaleString('en-US');
 function draw(){
   document.getElementById('list').innerHTML=E.filter(e=>show=='all'||e[5]==show).sort((a,b)=>val(a)-val(b)).map((e,i)=>{
-    const big=key=='max'?(e[3]>=e[4]?3:4):key=='u1'?3:4,ap=e[0]=='323 × 2'?'≈ ':'';
+    const big=key=='max'?(e[3]>=e[4]?3:4):key=='u1'?3:4,ap=['77 × 4','187 × 2','134 × 3','323 × 2'].includes(e[0])?'≈ ':'';
     return `<li class="e"><div class="r">${i+1}</div><div class="n"><a href="${G+e[1]}">${e[0]}</a><span class="m">${e[2][0]}</span></div>
 <div class="t a${big==3?' big':''}">${ap+num(e[3])}<small>bits with U1</small></div><div class="t${big==4?' big':''}">${ap+num(e[4])}<small>bits with U2</small></div>
 <dl><dt>Status</dt><dd><span class="s ${e[5]}">${e[6]}.</span> ${e[7]}</dd><dt>Inputs</dt><dd>${e[2][1]}</dd><dt>Stops when</dt><dd>${e[2][2]}</dd><dt>Authors</dt><dd>${e[8]}</dd></dl></li>`}).join('')}

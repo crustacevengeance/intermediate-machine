@@ -30,6 +30,9 @@ def inputP (n m : ℕ) : Cfg 20 17 := (9, 11 :: (List.replicate m 6 ++ [9, 6]), 
 #eval countP [0, 6] [] M20x18.F 1000000 (inputP 4 4) 0
 #print axioms IntermediateMachine.machine22x18_intermediate
 #print axioms IntermediateMachine.machine16x12_intermediate
+#print axioms IntermediateMachine.machine187x2_intermediate
+#print axioms IntermediateMachine.machine134x3_intermediate
+#print axioms IntermediateMachine.machine77x4_intermediate
 #print axioms IntermediateMachine.machine20x18_periodic_intermediate
 #print axioms IntermediateMachine.machine22x18_cycles
 #print axioms IntermediateMachine.intermediate_machine

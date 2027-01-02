@@ -32,7 +32,7 @@ Binary lambda calculus and the idea of its short self-interpreter are due to J. 
 
 1. **The encoding of a table is not compressed.** A shorter total is possible with a decoder for a compressed code, but the decoders tried so far
    are longer than what they save.
-2. The interpreters are tested, not proved, and surely not the shortest. They read names of 5 bits, so the line 323 × 2 is approximate: it counts 9-bit names.
+2. The interpreters are tested, not proved, and surely not the shortest. They read names of 5 bits, so the lines 77 × 4, 134 × 3, 187 × 2 and 323 × 2 are approximate: they count names of 7, 8, 8 and 9 bits.
 3. `U2` was invented for this table. A language that already exists would be more neutral.
 4. These totals are not the Kolmogorov complexity of the set, which cannot be computed.
 5. The models are not equally hard. For Turing machines, the author must control all badly formed tapes. For lambda terms, almost every bit
@@ -81,6 +81,9 @@ and it still does not compute the halting problem. The construction is an infini
 **16 × 12** and **20 × 12**. They compute a set of the same kind as the 22 × 18 machine, with fewer precautions on badly formed tapes. For the
 16 × 12 machine the halting set on all finite configurations is [proved in Lean](../IntermediateMachine/M16x12/Main.lean) to have intermediate
 degree. The 20 × 12 machine is not proved.
+
+**187 × 2**, **134 × 3** and **77 × 4**. They simulate the 16 × 12 machine with blocks of 4, 3 and 2 cells. For each of them the halting set on all finite configurations is
+[proved in Lean](../IntermediateMachine/FewSymbols/Main.lean) to have intermediate degree. They are larger than the 16 × 12 machine in bits; their interest is the small number of symbols.
 
 **27 × 19**. The first version of the 22 × 18 machine, before some states and symbols were merged.
 

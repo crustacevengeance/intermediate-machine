@@ -75,11 +75,12 @@ if __name__ == '__main__':
     rows = [tm('16 x 12', 'programs/machine_16x12.txt'), tm('20 x 12', 'programs/machine_20x12.txt'),
             tm('22 x 18', '../challenge/machine_22x18.txt'), tm('27 x 19', 'programs/machine_27x19.txt'),
             ('periodic', '20 x 18', turing(f, (2, 1)), d + 41, d + 25),
-            tm('323 x 2 (*)', '../challenge/machine_323x2.txt', 9)] + \
+            tm('77 x 4 (*)', 'programs/machine_77x4.txt', 7), tm('134 x 3 (*)', 'programs/machine_134x3.txt', 8),
+            tm('187 x 2 (*)', 'programs/machine_187x2.txt', 8), tm('323 x 2 (*)', '../challenge/machine_323x2.txt', 9)] + \
            [('lambda', n, lam(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc'), lam_data(f'programs/{n}.blc')) for n in ('A4', 'A3', 'A2', 'H0', 'A', 'High')]
     print(f"{'program':14}{'D':>6}{'total, U1':>11}{'total, U2':>11}{'larger':>8}")
     total = lambda r: (interp[r[0]][0] + r[3], interp[r[0]][1] + r[4])
     for r in sorted(rows, key=lambda r: max(total(r))):
         a, b = total(r); print(f"{r[1]:14}{math.ceil(r[2]):>6}{a:>11}{b:>11}{max(a, b):>8}")
     print('D is the size after ideal compression. No interpreter reads that code, so it is not counted in the totals.')
-    print('(*) approximate: the published interpreters read 5-bit names, too short for 323 states; 9-bit names are counted')
+    print('(*) approximate: the published interpreters read 5-bit names, too short for these machines; longer names are counted (7 to 9 bits)')

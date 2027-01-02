@@ -9,6 +9,10 @@ and 10 states has this property. In 1999, on the same list, J. Shipman had guess
 quadruples". Friedman counts quadruples and fixed starts; the definition below uses the busy beaver format and all configurations.
 We found no earlier written-out machine, but our search was limited: please tell us if you know one.
 
+**The method is not new either.** All the machines on this page use essentially the same process: Kučera's priority-free solution of
+Post's problem (A. Kučera, 1986), turned into a small program. What we add is the explicit tables, their sizes, and the Lean proofs.
+See "What it does" below.
+
 Two related sources:
 
 - S. Wolfram, [*A New Kind of Science*](https://www.wolframscience.com/nks/notes-12-4--intermediate-degrees/) (2002, notes to
@@ -140,6 +144,7 @@ three readings. All three bounds are **proved in Lean**; the statements have had
 | two tape symbols, where the blank is also the letter `0` | all words over `{0, 1}` | **172** | [`fixed_start_172x2.txt`](fixed_start_172x2.txt) | `machine172x2_words_intermediate` |
 | two input symbols `0`, `1` and a separate blank, which is never written | all words over `{0, 1}` | **172** | the same table: the blank is read as `0` | `machine172_separate_blank_intermediate` |
 
+- The process is again essentially Kučera's.
 - Both machines simulate the 16 × 12 machine with blocks of 4 cells, like the 187 × 2 machine. They have fewer states than a direct
   construction because entries that are never read are free, which allows more merging of states.
 - On `1^N`, the 189-state machine first reads `N` as the number of a pair `(m, n)`, in the order (0,1), (1,0), (0,2), (1,1), (2,0), ...
